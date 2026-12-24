@@ -26,7 +26,7 @@ function Ratings({ setAdminPage }) {
             });
 
             const response = await fetch(
-                `https://store-rating-backend-3bka.onrender.com`,
+                `https://store-rating-backend-3bka.onrender.com/api/admin/ratings?${params.toString()}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,

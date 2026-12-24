@@ -26,7 +26,7 @@ function CreateUser({ setAdminPage }) {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await fetch("https://store-rating-backend-3bka.onrender.com", {
+      const response = await fetch("https://store-rating-backend-3bka.onrender.com/api/admin/users", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

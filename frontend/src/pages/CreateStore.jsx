@@ -20,7 +20,7 @@ function CreateStore({ setAdminPage }) {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "https://store-rating-backend-3bka.onrender.com",
+          "https://store-rating-backend-3bka.onrender.com/api/admin/users?role=STORE_OWNER",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -66,7 +66,7 @@ function CreateStore({ setAdminPage }) {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await fetch("https://store-rating-backend-3bka.onrender.com", {
+      const response = await fetch("https://store-rating-backend-3bka.onrender.com/api/admin/stores", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

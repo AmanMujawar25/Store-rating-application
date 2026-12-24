@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./UserDashboard.css";
 
-const API = "https://store-rating-backend-3bka.onrender.com";
+const API = "https://store-rating-backend-3bka.onrender.com/api";
 
 function readUser() {
   try {

@@ -33,7 +33,7 @@ function ResetPassword({ onLogin }) {
 
     try {
       const response = await fetch(
-        `https://store-rating-backend-3bka.onrender.com`,
+        `https://store-rating-backend-3bka.onrender.com/api/auth/reset-password/${token}`,
         {
           method: "POST",
           headers: {
