@@ -17,7 +17,7 @@ function AdminDashboard({ setAdminPage, onLogout }) {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/admin/stats",
+          "https://store-rating-backend-3bka.onrender.com",
           {
             headers: {
               Authorization: `Bearer ${token}`,

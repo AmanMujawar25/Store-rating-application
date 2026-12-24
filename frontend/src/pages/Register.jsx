@@ -23,7 +23,7 @@ function Register({ onLogin }) {
     setMessage("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/register", {
+      const response = await fetch("https://store-rating-backend-3bka.onrender.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

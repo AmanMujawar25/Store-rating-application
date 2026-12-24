@@ -15,9 +15,7 @@ function Users({ setAdminPage }) {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/users?search=${encodeURIComponent(
-          search,
-        )}&role=${encodeURIComponent(role)}`,
+        `https://store-rating-backend-3bka.onrender.com`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

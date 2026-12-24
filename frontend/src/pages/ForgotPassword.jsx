@@ -16,7 +16,7 @@ function ForgotPassword({ onLogin }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/forgot-password",
+        "https://store-rating-backend-3bka.onrender.com",
         {
           method: "POST",
           headers: {

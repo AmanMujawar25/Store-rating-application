@@ -39,7 +39,7 @@ function OwnerDashboard({ onLogout }) {
       setMessage("");
 
       const response = await fetch(
-        "http://localhost:5000/api/owner/dashboard",
+        "https://store-rating-backend-3bka.onrender.com",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -122,7 +122,7 @@ function OwnerDashboard({ onLogout }) {
       setSettingsMessage("");
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/profile",
+        "https://store-rating-backend-3bka.onrender.com",
         {
           method: "PUT",
           headers: {
@@ -168,7 +168,7 @@ function OwnerDashboard({ onLogout }) {
       setSettingsMessage("");
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/change-password",
+        "https://store-rating-backend-3bka.onrender.com",
         {
           method: "PUT",
           headers: {
