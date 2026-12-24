@@ -1,4 +1,3 @@
-
 /* =========================================
    USERS PAGE
 ========================================= */
@@ -402,7 +401,6 @@
 .users-table-wrapper {
     width: 100%;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
 }
 
 
@@ -798,127 +796,248 @@
         padding: 24px;
     }
 
-    .users-header {
-        gap: 15px;
-    }
-
     .users-filter-card {
         flex-direction: column;
         align-items: stretch;
-        gap: 12px;
     }
 
     .user-search-box {
         width: 100%;
-        flex: none;
-        box-sizing: border-box;
     }
 
     .role-filter {
         width: 100%;
-    }
-
-    .users-table-header {
-        padding: 20px;
     }
 }
 
 
 /* =========================================
-   MOBILE
+   MOBILE  (desktop above untouched)
 ========================================= */
 
 @media (max-width: 650px) {
 
     .users-page {
-        width: 100%;
-        padding: 16px;
+        padding: 16px 14px 26px;
+        display: flex;
+        flex-direction: column;
     }
 
+    /* Back button -> moved to the BOTTOM on mobile */
     .users-page > button {
+        order: 99;
         width: 100%;
-        min-height: 44px;
+        min-height: 48px;
+        margin: 16px 0 0;
+        padding: 13px 18px;
+        font-size: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    }
+
+    .users-page > button:active {
+        background: #f3f4f6;
+        border-color: #9ca3af;
+        transform: translateY(0);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Header */
+    .users-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
         margin-bottom: 18px;
     }
 
-    .users-header {
-        align-items: flex-start;
-        gap: 12px;
-        margin-bottom: 20px;
+    .users-label {
+        font-size: 10.5px;
+        margin-bottom: 6px;
     }
 
     .users-header h1 {
-        font-size: 27px;
+        font-size: 25px;
+        line-height: 1.2;
     }
 
     .users-header p {
         font-size: 13px;
-        line-height: 1.5;
+        margin-top: 6px;
     }
 
     .users-header-icon {
-        flex-shrink: 0;
-
-        width: 48px;
-        height: 48px;
-
-        font-size: 22px;
+        display: none;
     }
 
+    /* Filter card */
     .users-filter-card {
-        padding: 15px;
+        padding: 14px;
+        gap: 12px;
         margin-bottom: 16px;
-
         border-radius: 13px;
     }
 
-    .user-search-box,
+    .user-search-box {
+        height: 48px;
+        padding: 0 12px;
+        border-radius: 10px;
+    }
+
+    .user-search-box > span {
+        font-size: 17px;
+        margin-right: 8px;
+    }
+
+    .user-search-box input {
+        font-size: 15px;
+    }
+
+    .clear-user-search {
+        width: 30px;
+        height: 30px;
+        font-size: 19px;
+    }
+
+    .clear-user-search:active {
+        background: #e5e7eb;
+        color: #111827;
+    }
+
     .role-filter {
-        height: 44px;
+        height: 48px;
+        padding: 0 12px;
+        border-radius: 10px;
     }
 
+    .role-filter > span {
+        font-size: 16px;
+        margin-right: 8px;
+    }
+
+    .role-filter select {
+        font-size: 15px;
+    }
+
+    /* Message */
     .users-message {
-        align-items: flex-start;
-        padding: 12px;
         font-size: 13px;
+        padding: 12px 13px;
+        border-radius: 9px;
+        margin-bottom: 16px;
+        line-height: 1.45;
     }
 
+    /* Table card */
     .users-table-card {
         border-radius: 13px;
     }
 
     .users-table-header {
-        gap: 12px;
-        padding: 18px;
+        padding: 16px 15px;
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
     .users-table-header h2 {
         font-size: 17px;
+        line-height: 1.3;
     }
 
     .users-table-header p {
-        line-height: 1.5;
+        font-size: 12px;
     }
 
     .total-users-badge {
         min-width: 45px;
-        flex-shrink: 0;
-        padding: 0 9px;
+        height: 32px;
+        padding: 0 10px;
+        font-size: 12.5px;
     }
 
+    /* Table: keep horizontal scroll, slightly tighter cells */
     .users-table {
-        min-width: 950px;
+        min-width: 820px;
+    }
+
+    .users-table th {
+        padding: 12px 14px;
+        font-size: 10.5px;
+    }
+
+    .users-table td {
+        padding: 13px 14px;
+        font-size: 13px;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+
+    .user-info strong {
+        font-size: 13.5px;
+    }
+
+    .user-info small {
+        font-size: 10.5px;
+    }
+
+    .user-email {
+        font-size: 12.5px;
+    }
+
+    .user-address {
+        max-width: 220px;
+        font-size: 12.5px;
+    }
+
+    .role-badge {
+        padding: 5px 10px;
+        font-size: 11.5px;
+    }
+
+    /* Loading / empty */
+    .users-loading {
+        min-height: 200px;
     }
 
     .users-empty {
-        min-height: 240px;
-        padding: 20px;
-        box-sizing: border-box;
+        min-height: 220px;
+        padding: 24px 16px;
+    }
+
+    .users-empty-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 24px;
+    }
+
+    .users-empty h3 {
+        font-size: 16px;
+    }
+
+    .users-empty p {
+        font-size: 12.5px;
+    }
+
+    .users-empty button {
+        min-height: 46px;
+        padding: 11px 18px;
+        font-size: 13.5px;
+        border-radius: 10px;
+    }
+
+    .users-empty button:active {
+        background: #f3f4f6;
     }
 
     .users-footer {
-        flex-wrap: wrap;
         font-size: 11px;
+        margin-top: 14px;
+        padding: 12px;
+        line-height: 1.55;
     }
 }
 
@@ -930,43 +1049,63 @@
 @media (max-width: 430px) {
 
     .users-page {
-        padding: 12px;
+        padding: 14px 12px 22px;
+    }
+
+    .users-page > button {
+        min-height: 46px;
+        font-size: 14.5px;
+        padding: 12px 16px;
+        margin-top: 14px;
     }
 
     .users-header {
-        gap: 10px;
+        gap: 8px;
+        margin-bottom: 14px;
     }
 
     .users-header h1 {
-        font-size: 24px;
+        font-size: 22px;
     }
 
     .users-header p {
-        font-size: 12px;
+        font-size: 12.5px;
+        line-height: 1.5;
     }
 
     .users-label {
         font-size: 10px;
-        letter-spacing: 1px;
-    }
-
-    .users-header-icon {
-        display: none;
     }
 
     .users-filter-card {
-        padding: 13px;
+        padding: 12px;
+        gap: 10px;
     }
 
-    .user-search-box,
+    .user-search-box {
+        height: 46px;
+    }
+
+    .user-search-box input {
+        font-size: 14.5px;
+    }
+
+    .clear-user-search {
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+
     .role-filter {
-        padding-left: 10px;
-        padding-right: 10px;
+        height: 46px;
+    }
+
+    .role-filter select {
+        font-size: 14.5px;
     }
 
     .users-table-header {
-        align-items: flex-start;
-        padding: 16px;
+        padding: 14px 13px;
     }
 
     .users-table-header h2 {
@@ -974,69 +1113,51 @@
     }
 
     .users-table-header p {
-        font-size: 12px;
+        font-size: 11.5px;
     }
 
     .total-users-badge {
         min-width: 40px;
-        height: 32px;
+        height: 30px;
+        padding: 0 9px;
         font-size: 12px;
     }
 
-    .users-page > button {
-        min-height: 42px;
-        font-size: 13px;
+    .users-table {
+        min-width: 760px;
     }
 
-    .users-empty h3 {
-        font-size: 16px;
-    }
-}
-
-
-/* =========================================
-   EXTRA SMALL MOBILE
-========================================= */
-
-@media (max-width: 360px) {
-
-    .users-page {
-        padding: 10px;
+    .users-table th {
+        padding: 11px 12px;
+        font-size: 10px;
     }
 
-    .users-header h1 {
+    .users-table td {
+        padding: 12px;
+        font-size: 12.5px;
+    }
+
+    .users-empty {
+        min-height: 200px;
+        padding: 20px 14px;
+    }
+
+    .users-empty-icon {
+        width: 52px;
+        height: 52px;
         font-size: 22px;
     }
 
-    .users-header {
-        gap: 8px;
-    }
-
-    .users-filter-card {
-        padding: 11px;
-    }
-
-    .users-table-header {
-        gap: 8px;
-        padding: 13px;
-    }
-
-    .users-table-header h2 {
+    .users-empty h3 {
         font-size: 15px;
     }
 
-    .total-users-badge {
-        min-width: 36px;
-        padding: 0 7px;
-    }
-
-    .users-message {
-        gap: 7px;
-        padding: 10px;
-        font-size: 12px;
+    .users-empty button {
+        min-height: 44px;
+        font-size: 13px;
     }
 
     .users-footer {
-        padding: 10px 5px;
+        font-size: 10.5px;
     }
 }

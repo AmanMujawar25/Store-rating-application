@@ -1,4 +1,3 @@
-
 /* =========================================================
    Login.css - Store Rating Application
    Modern Professional Login UI
@@ -25,7 +24,7 @@ body {
 
 /* =========================
    MAIN PAGE
-========================= */
+   ========================= */
 
 .login-page {
   width: 100%;
@@ -39,7 +38,7 @@ body {
 
 /* =========================
    MAIN CONTAINER
-========================= */
+   ========================= */
 
 .login-container {
   width: 100%;
@@ -58,7 +57,7 @@ body {
 
 /* =========================
    LEFT BRANDING SECTION
-========================= */
+   ========================= */
 
 .login-left {
   flex: 1 1 45%;
@@ -128,7 +127,7 @@ body {
 
 /* =========================
    FEATURES
-========================= */
+   ========================= */
 
 .features {
   display: flex;
@@ -177,7 +176,7 @@ body {
 
 /* =========================
    RIGHT LOGIN SECTION
-========================= */
+   ========================= */
 
 .login-right {
   flex: 1 1 55%;
@@ -207,7 +206,7 @@ body {
 
 /* =========================
    LOGIN FORM
-========================= */
+   ========================= */
 
 .login-right form {
   width: 100%;
@@ -232,7 +231,7 @@ body {
 
 /* =========================
    INPUT WRAPPER
-========================= */
+   ========================= */
 
 .input-wrapper {
   width: 100%;
@@ -307,7 +306,7 @@ body {
 
 /* =========================
    LOGIN OPTIONS
-========================= */
+   ========================= */
 
 .login-options {
   display: flex;
@@ -352,7 +351,7 @@ body {
 
 /* =========================
    LOGIN BUTTON
-========================= */
+   ========================= */
 
 .login-button {
   width: 100%;
@@ -387,7 +386,7 @@ body {
 
 /* =========================
    MESSAGE
-========================= */
+   ========================= */
 
 .message {
   margin-top: 17px;
@@ -412,7 +411,7 @@ body {
 
 /* =========================
    DIVIDER
-========================= */
+   ========================= */
 
 .divider {
   width: 100%;
@@ -440,7 +439,7 @@ body {
 
 /* =========================
    SIGNUP TEXT
-========================= */
+   ========================= */
 
 .signup-text {
   text-align: center;
@@ -464,7 +463,7 @@ body {
 
 /* =========================
    COPYRIGHT
-========================= */
+   ========================= */
 
 .copyright {
   width: 100%;
@@ -477,7 +476,7 @@ body {
 
 /* =========================
    TABLET RESPONSIVE
-========================= */
+   ========================= */
 
 @media (max-width: 768px) {
   .login-page {
@@ -520,57 +519,57 @@ body {
 }
 
 /* =========================
-   MOBILE RESPONSIVE
-========================= */
+   MOBILE RESPONSIVE  (desktop above untouched)
+   ========================= */
 
 @media (max-width: 480px) {
   .login-page {
-    min-height: 100vh;
-    padding: 16px 11px;
+    padding: 14px 10px 24px;
     justify-content: flex-start;
   }
 
   .login-container {
-    width: 100%;
-    max-width: 430px;
     border-radius: 16px;
-    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.10);
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.12);
   }
 
+  /* Compact hero */
   .login-left {
-    padding: 27px 22px;
+    padding: 24px 20px 26px;
   }
 
   .brand-icon {
-    font-size: 36px;
-    margin-bottom: 13px;
+    font-size: 34px;
+    margin-bottom: 12px;
   }
 
   .login-left h1 {
-    font-size: 25px;
-    line-height: 1.3;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.4px;
     margin-bottom: 10px;
   }
 
   .login-left > p {
     font-size: 13px;
-    line-height: 1.65;
-    margin-bottom: 22px;
+    line-height: 1.6;
+    margin-bottom: 20px;
     max-width: 100%;
   }
 
+  /* Features as compact rows */
   .features {
-    gap: 15px;
-  }
-
-  .feature {
     gap: 12px;
   }
 
+  .feature {
+    gap: 11px;
+  }
+
   .feature span:first-child {
-    width: 37px;
-    height: 37px;
-    min-width: 37px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
     border-radius: 10px;
     font-size: 14px;
   }
@@ -581,225 +580,253 @@ body {
 
   .feature small {
     font-size: 11px;
-    line-height: 1.4;
+    line-height: 1.45;
   }
 
+  /* Form side */
   .login-right {
-    padding: 30px 21px;
+    padding: 26px 20px 28px;
   }
 
   .login-header {
-    margin-bottom: 25px;
+    margin-bottom: 22px;
   }
 
   .login-header h2 {
-    font-size: 23px;
-    line-height: 1.3;
+    font-size: 22px;
+    line-height: 1.25;
+    margin-bottom: 7px;
   }
 
   .login-header p {
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .login-right form {
-    gap: 18px;
+    gap: 16px;
   }
 
   .input-group {
-    gap: 8px;
+    gap: 7px;
   }
 
   .input-group > label {
-    font-size: 12px;
+    font-size: 13px;
   }
 
+  /* Inputs: touch-friendly 50px */
   .input-wrapper {
     min-height: 50px;
-    padding: 0 12px;
-    border-radius: 8px;
+    padding: 0 13px;
+    border-radius: 10px;
   }
 
   .input-wrapper input {
     height: 48px;
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .input-wrapper input::placeholder {
-    font-size: 12px;
+    font-size: 13.5px;
   }
 
   .input-wrapper span {
     font-size: 11px;
-    margin-right: 9px;
-    padding-right: 9px;
+    margin-right: 10px;
+    padding-right: 10px;
   }
 
+  /* Options row: comfortable tap targets */
   .login-options {
     flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .remember,
-  .forgot-btn {
-    font-size: 12px;
+    gap: 6px 12px;
+    margin-bottom: 4px;
   }
 
   .remember {
-    gap: 6px;
+    font-size: 13px;
+    min-height: 40px;
+    gap: 9px;
   }
 
   .remember input[type="checkbox"] {
-    width: 15px;
-    height: 15px;
+    width: 18px;
+    height: 18px;
   }
 
+  .forgot-btn {
+    font-size: 13px;
+    min-height: 40px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .forgot-btn:active {
+    color: #1d4ed8;
+  }
+
+  /* Login button: full-width 52px */
   .login-button {
-    min-height: 49px;
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-size: 14px;
+    min-height: 52px;
+    font-size: 15px;
+    border-radius: 10px;
+    margin-top: 2px;
+  }
+
+  .login-button:active:not(:disabled) {
+    background: #244574;
+    transform: translateY(0);
   }
 
   .message {
+    font-size: 13px;
+    padding: 12px 13px;
     margin-top: 14px;
-    padding: 10px 11px;
-    font-size: 12px;
-    line-height: 1.5;
   }
 
   .divider {
-    margin: 23px 0 14px;
+    margin: 22px 0 14px;
   }
 
   .divider span {
-    padding: 0 12px;
     font-size: 11px;
+    padding: 0 12px;
   }
 
+  /* Signup link as tap target */
   .signup-text {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.6;
+    margin-top: 4px;
   }
 
   .signup-text span {
-    margin-left: 4px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 4px;
+    margin-left: 2px;
+    font-size: 13px;
+  }
+
+  .signup-text span:active {
+    color: #1d4ed8;
   }
 
   .copyright {
-    font-size: 10px;
-    margin-top: 17px;
+    font-size: 11px;
+    margin-top: 16px;
+    line-height: 1.6;
   }
 }
 
 /* =========================
    VERY SMALL MOBILE
-========================= */
+   ========================= */
 
 @media (max-width: 360px) {
   .login-page {
-    padding: 12px 9px;
-  }
-
-  .login-container {
-    border-radius: 13px;
+    padding: 12px 8px 20px;
   }
 
   .login-left {
-    padding: 23px 17px;
+    padding: 20px 16px 22px;
   }
 
   .brand-icon {
-    font-size: 32px;
+    font-size: 30px;
+    margin-bottom: 10px;
   }
 
   .login-left h1 {
-    font-size: 22px;
-  }
-
-  .login-left > p {
-    font-size: 12px;
-  }
-
-  .features {
-    gap: 13px;
-  }
-
-  .feature span:first-child {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-  }
-
-  .feature strong {
-    font-size: 12px;
-  }
-
-  .feature small {
-    font-size: 10px;
-  }
-
-  .login-right {
-    padding: 25px 16px;
-  }
-
-  .login-header h2 {
     font-size: 21px;
   }
 
-  .login-header p {
-    font-size: 12px;
+  .login-left > p {
+    font-size: 12.5px;
+    margin-bottom: 16px;
   }
 
-  .login-options {
-    align-items: flex-start;
+  .features {
+    gap: 10px;
   }
 
-  .remember,
-  .forgot-btn {
-    font-size: 11px;
-  }
-
-  .input-wrapper {
-    padding: 0 10px;
-  }
-
-  .input-wrapper span {
-    margin-right: 8px;
-    padding-right: 8px;
-    font-size: 10px;
-  }
-
-  .login-button {
-    min-height: 46px;
+  .feature span:first-child {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
     font-size: 13px;
   }
 
-  .signup-text {
-    font-size: 11px;
+  .feature strong {
+    font-size: 12.5px;
   }
 
-  .copyright {
-    font-size: 9px;
-  }
-}
-
-/* =========================
-   SHORT MOBILE HEIGHT
-========================= */
-
-@media (max-width: 480px) and (max-height: 700px) {
-  .login-page {
-    justify-content: flex-start;
-  }
-
-  .login-left {
-    padding-top: 20px;
-    padding-bottom: 20px;
+  .feature small {
+    font-size: 10.5px;
   }
 
   .login-right {
-    padding-top: 24px;
-    padding-bottom: 24px;
+    padding: 22px 16px 24px;
+  }
+
+  .login-header h2 {
+    font-size: 20px;
+  }
+
+  .login-header p {
+    font-size: 12.5px;
+  }
+
+  .login-right form {
+    gap: 14px;
+  }
+
+  .input-wrapper {
+    min-height: 48px;
+    padding: 0 11px;
+  }
+
+  .input-wrapper input {
+    height: 46px;
+    font-size: 14px;
+  }
+
+  /* Hide the small prefix label to save space */
+  .input-wrapper span {
+    display: none;
+  }
+
+  .login-options {
+    align-items: center;
+  }
+
+  .remember {
+    font-size: 12.5px;
+    min-height: 38px;
+  }
+
+  .forgot-btn {
+    font-size: 12.5px;
+    min-height: 38px;
+  }
+
+  .login-button {
+    min-height: 50px;
+    font-size: 14.5px;
+  }
+
+  .signup-text {
+    font-size: 12.5px;
+  }
+
+  .signup-text span {
+    font-size: 12.5px;
+  }
+
+  .copyright {
+    font-size: 10.5px;
   }
 }

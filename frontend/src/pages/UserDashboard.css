@@ -1,4 +1,3 @@
-
 /* UserDashboard.css - Complete styling for customer dashboard */
 
 /* --- Reset & Base --- */
@@ -18,23 +17,18 @@ body {
 .user-dashboard {
   display: flex;
   min-height: 100vh;
-  width: 100%;
   background: #f0f4f8;
-  overflow-x: hidden;
 }
 
 /* --- Sidebar --- */
 .user-sidebar {
   width: 260px;
-  min-width: 260px;
   background: linear-gradient(180deg, #1e2a3a, #0f1a26);
   color: #ffffff;
   padding: 30px 20px;
   display: flex;
   flex-direction: column;
   position: fixed;
-  top: 0;
-  left: 0;
   height: 100vh;
   overflow-y: auto;
   z-index: 100;
@@ -145,7 +139,6 @@ body {
 /* --- Main Content --- */
 .user-main {
   flex: 1;
-  min-width: 0;
   margin-left: 260px;
   padding: 32px 40px 24px;
   min-height: 100vh;
@@ -203,7 +196,6 @@ body {
   justify-content: center;
   font-weight: 700;
   font-size: 18px;
-  flex-shrink: 0;
 }
 
 .user-profile strong {
@@ -256,13 +248,11 @@ body {
   color: #facc15;
   opacity: 0.3;
   line-height: 1;
-  flex-shrink: 0;
 }
 
 /* --- Search Section --- */
 .search-section {
   margin-bottom: 28px;
-  min-width: 0;
 }
 
 .search-title {
@@ -270,7 +260,6 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
-  gap: 12px;
 }
 
 .section-label {
@@ -295,13 +284,11 @@ body {
   font-size: 14px;
   font-weight: 600;
   color: #1e293b;
-  flex-shrink: 0;
 }
 
 .search-box {
   display: flex;
   align-items: center;
-  min-width: 0;
   background: #ffffff;
   border-radius: 16px;
   padding: 0 18px;
@@ -318,12 +305,10 @@ body {
   font-size: 20px;
   color: #94a3b8;
   margin-right: 12px;
-  flex-shrink: 0;
 }
 
 .search-box input {
   flex: 1;
-  min-width: 0;
   padding: 14px 0;
   border: none;
   background: transparent;
@@ -345,7 +330,6 @@ body {
   cursor: pointer;
   padding: 4px 8px;
   transition: color 0.2s;
-  flex-shrink: 0;
 }
 
 .clear-search:hover {
@@ -366,7 +350,6 @@ body {
 
 .user-message span {
   font-size: 20px;
-  flex-shrink: 0;
 }
 
 .user-success {
@@ -398,9 +381,7 @@ body {
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 .user-loading p {
@@ -456,12 +437,10 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 24px;
-  min-width: 0;
 }
 
 /* --- Store Card --- */
 .user-store-card {
-  min-width: 0;
   background: #ffffff;
   border-radius: 20px;
   padding: 24px;
@@ -482,7 +461,6 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
-  min-width: 0;
 }
 
 .user-store-logo {
@@ -499,22 +477,16 @@ body {
   flex-shrink: 0;
 }
 
-.store-main-info {
-  min-width: 0;
-}
-
 .store-main-info h3 {
   font-size: 18px;
   font-weight: 700;
   color: #0f172a;
-  overflow-wrap: anywhere;
 }
 
 .store-main-info p {
   font-size: 14px;
   color: #64748b;
   margin-top: 2px;
-  overflow-wrap: anywhere;
 }
 
 /* Address */
@@ -525,7 +497,6 @@ body {
   padding: 12px 14px;
   background: #f8fafc;
   border-radius: 12px;
-  min-width: 0;
 }
 
 .user-store-address span {
@@ -535,11 +506,9 @@ body {
 }
 
 .user-store-address p {
-  min-width: 0;
   font-size: 14px;
   color: #334155;
   line-height: 1.5;
-  overflow-wrap: anywhere;
 }
 
 /* Rating Overview */
@@ -549,12 +518,10 @@ body {
   padding: 12px 0;
   border-top: 1px solid #f1f5f9;
   border-bottom: 1px solid #f1f5f9;
-  min-width: 0;
 }
 
 .overall-rating {
   flex: 1;
-  min-width: 0;
 }
 
 .rating-label {
@@ -593,12 +560,10 @@ body {
   height: 48px;
   background: #e2e8f0;
   margin: 0 16px;
-  flex-shrink: 0;
 }
 
 .my-rating {
   flex: 1;
-  min-width: 0;
 }
 
 .my-rating-value {
@@ -634,7 +599,6 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
   margin-bottom: 12px;
 }
 
@@ -654,19 +618,16 @@ body {
   font-size: 28px;
   color: #facc15;
   opacity: 0.2;
-  flex-shrink: 0;
 }
 
 /* Rating Buttons */
 .rating-buttons {
   display: flex;
   gap: 8px;
-  min-width: 0;
 }
 
 .rating-button {
   flex: 1;
-  min-width: 0;
   padding: 10px 0;
   background: #f1f5f9;
   border: 2px solid transparent;
@@ -729,20 +690,7 @@ body {
   color: #cbd5e1;
 }
 
-/* --- Mobile Menu Toggle --- */
-.mobile-menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 28px;
-  cursor: pointer;
-  padding: 8px;
-  color: #0f172a;
-  font-family: inherit;
-  flex-shrink: 0;
-}
-
-/* --- Functional Dashboard Sections / Settings --- */
+/* --- Functional dashboard sections / settings --- */
 .user-nav-item {
   font-family: inherit;
   width: 100%;
@@ -750,19 +698,13 @@ body {
   border: 0;
   background: transparent;
 }
-
-.user-nav-item.active {
-  border: 0;
-}
-
+.user-nav-item.active { border: 0; }
 .dashboard-panel {
-  min-width: 0;
   background: #fff;
   border-radius: 18px;
   padding: 26px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+  box-shadow: 0 2px 12px rgba(0,0,0,.05);
 }
-
 .panel-heading {
   display: flex;
   justify-content: space-between;
@@ -770,32 +712,23 @@ body {
   gap: 16px;
   margin-bottom: 22px;
 }
-
-.panel-heading h2,
-.settings-panel h2 {
+.panel-heading h2, .settings-panel h2 {
   margin-top: 4px;
   font-size: 21px;
   color: #0f172a;
 }
-
 .settings-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   align-items: start;
 }
-
-.settings-panel {
-  min-width: 0;
-}
-
 .settings-panel form {
   display: flex;
   flex-direction: column;
   gap: 16px;
   margin-top: 22px;
 }
-
 .settings-panel label {
   display: flex;
   flex-direction: column;
@@ -804,11 +737,8 @@ body {
   font-size: 14px;
   font-weight: 600;
 }
-
-.settings-panel input,
-.settings-panel textarea {
+.settings-panel input, .settings-panel textarea {
   width: 100%;
-  min-width: 0;
   padding: 12px 13px;
   border: 1px solid #cbd5e1;
   border-radius: 9px;
@@ -818,13 +748,10 @@ body {
   font-weight: 400;
   outline: none;
 }
-
-.settings-panel input:focus,
-.settings-panel textarea:focus {
+.settings-panel input:focus, .settings-panel textarea:focus {
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59,130,246,.1);
 }
-
 .settings-submit {
   padding: 12px 18px;
   border: 0;
@@ -835,302 +762,512 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
+.settings-submit:hover { background: #334155; }
+.settings-submit:disabled { opacity: .6; cursor: not-allowed; }
+.settings-hint { color: #64748b; font-size: 12px; line-height: 1.5; }
 
-.settings-submit:hover {
-  background: #334155;
+/* --- Mobile Menu Toggle --- */
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 8px;
+  color: #0f172a;
 }
 
-.settings-submit:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-.settings-hint {
-  color: #64748b;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-
-/* =========================================
-   LARGE TABLET / SMALL LAPTOP
-========================================= */
-
-@media (max-width: 1200px) {
-  .user-main {
-    padding: 28px 26px 24px;
-  }
-
+/* --- Responsive --- */
+@media (max-width: 1024px) {
   .user-store-grid {
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-  }
-
-  .user-store-card {
-    padding: 21px;
   }
 }
-
-
-/* =========================================
-   TABLET
-========================================= */
 
 @media (max-width: 900px) {
-  .user-main {
-    padding: 24px 20px;
-  }
-
-  .user-store-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .user-store-card {
-    padding: 18px;
-    gap: 14px;
-  }
-
-  .store-card-top {
-    gap: 12px;
-  }
-
-  .user-store-logo {
-    width: 46px;
-    height: 46px;
-    font-size: 20px;
-  }
-
-  .store-main-info h3 {
-    font-size: 16px;
-  }
-
-  .store-main-info p {
-    font-size: 13px;
-  }
-
-  .rating-number strong,
-  .my-rating-value strong {
-    font-size: 21px;
-  }
-
-  .vertical-divider {
-    margin: 0 10px;
-  }
-
-  .settings-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
+  .settings-grid { grid-template-columns: 1fr; }
 }
 
-
 /* =========================================
-   MOBILE
+   MOBILE  (desktop above untouched)
 ========================================= */
 
 @media (max-width: 768px) {
-  .user-dashboard {
-    display: block;
-    width: 100%;
-    min-height: 100vh;
-  }
-
+  /* Sidebar becomes off-canvas */
   .user-sidebar {
-    width: 280px;
-    min-width: 280px;
-    max-width: 85vw;
-    height: 100vh;
-    padding: 24px 18px;
     transform: translateX(-100%);
-    z-index: 1000;
-    box-shadow: 8px 0 24px rgba(15, 23, 42, 0.15);
+    width: 280px;
+    padding: 24px 18px;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
   }
 
   .user-sidebar.open {
     transform: translateX(0);
   }
 
+  .user-brand {
+    padding-bottom: 22px;
+    margin-bottom: 20px;
+  }
+
+  .user-brand-icon {
+    font-size: 32px;
+  }
+
+  .user-brand h2 {
+    font-size: 17px;
+  }
+
+  .user-nav-item {
+    padding: 13px 15px;
+    min-height: 48px;
+    font-size: 14.5px;
+    border-radius: 11px;
+  }
+
+  .user-nav-item:active {
+    background: rgba(255, 255, 255, 0.10);
+  }
+
+  .user-logout {
+    padding: 13px 15px;
+    min-height: 48px;
+    font-size: 14.5px;
+    border-radius: 11px;
+  }
+
+  .user-logout:active {
+    background: rgba(248, 113, 113, 0.12);
+  }
+
+  /* Main */
   .user-main {
-    width: 100%;
-    min-width: 0;
     margin-left: 0;
-    padding: 20px;
+    padding: 18px 15px 26px;
   }
 
-  .mobile-menu-toggle {
-    display: block;
-  }
-
+  /* Header stacks */
   .user-header {
-    flex-direction: row;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 14px;
     padding-bottom: 18px;
-    margin-bottom: 22px;
-  }
-
-  .user-header > div {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .user-header h1 {
-    font-size: 24px;
-    line-height: 1.3;
+    margin-bottom: 20px;
   }
 
   .user-header-label {
-    font-size: 10px;
+    font-size: 11px;
+    letter-spacing: 1.3px;
+  }
+
+  .user-header h1 {
+    font-size: 25px;
+    line-height: 1.2;
   }
 
   .user-header-subtitle {
-    font-size: 13px;
+    font-size: 13.5px;
     line-height: 1.5;
   }
 
   .user-profile {
-    width: auto;
-    max-width: 100%;
-    padding: 7px 12px 7px 7px;
-    gap: 9px;
+    width: 100%;
+    padding: 8px 14px 8px 8px;
+    border-radius: 14px;
   }
 
   .user-avatar {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     font-size: 16px;
   }
 
   .user-profile strong {
-    font-size: 13px;
+    font-size: 13.5px;
   }
 
   .user-profile span {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
+  /* Welcome banner */
   .welcome-banner {
-    flex-direction: row;
-    text-align: left;
-    padding: 24px;
-    gap: 15px;
-    margin-bottom: 26px;
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 20px;
     border-radius: 16px;
+    margin-bottom: 22px;
+    gap: 10px;
+  }
+
+  .welcome-small {
+    font-size: 11px;
   }
 
   .welcome-banner h2 {
     font-size: 21px;
+    line-height: 1.3;
   }
 
   .welcome-banner p {
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.55;
   }
 
   .welcome-star {
-    margin-top: 0;
-    font-size: 42px;
+    margin-top: 8px;
+    font-size: 38px;
   }
 
+  /* Search */
   .search-section {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .search-title {
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .section-label {
+    font-size: 11px;
   }
 
   .search-title h2 {
-    font-size: 19px;
+    font-size: 18px;
   }
 
   .store-total {
-    padding: 6px 12px;
     font-size: 13px;
+    padding: 6px 14px;
   }
 
+  .search-box {
+    padding: 0 14px;
+    border-radius: 13px;
+  }
+
+  .search-box span {
+    font-size: 18px;
+    margin-right: 9px;
+  }
+
+  .search-box input {
+    padding: 13px 0;
+    font-size: 15px;
+  }
+
+  .clear-search {
+    font-size: 26px;
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Messages */
+  .user-message {
+    padding: 12px 14px;
+    font-size: 13px;
+    border-radius: 11px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  .user-message span {
+    font-size: 18px;
+  }
+
+  /* Loading / empty */
+  .user-loading {
+    padding: 44px 18px;
+  }
+
+  .user-spinner {
+    width: 42px;
+    height: 42px;
+  }
+
+  .user-loading p {
+    font-size: 14px;
+  }
+
+  .user-empty {
+    padding: 40px 18px;
+    border-radius: 16px;
+  }
+
+  .empty-store-icon {
+    font-size: 54px;
+    margin-bottom: 12px;
+  }
+
+  .user-empty h3 {
+    font-size: 18px;
+  }
+
+  .user-empty p {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .clear-button {
+    min-height: 46px;
+    padding: 12px 24px;
+    font-size: 14px;
+    margin-top: 14px;
+  }
+
+  .clear-button:active {
+    background: #1e293b;
+  }
+
+  /* Store grid: single column */
   .user-store-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 16px;
   }
 
-  .rating-overview {
-    flex-direction: row;
-    gap: 0;
-    align-items: center;
+  .user-store-card {
+    padding: 18px;
+    border-radius: 16px;
+    gap: 14px;
   }
 
-  .vertical-divider {
-    width: 1px;
-    height: 42px;
-    margin: 0 10px;
+  .user-store-card:hover {
+    transform: none;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   }
 
-  .rating-buttons {
-    flex-wrap: nowrap;
-    gap: 6px;
+  .store-card-top {
+    gap: 13px;
   }
 
-  .rating-button {
-    flex: 1;
-    min-width: 0;
-    padding: 10px 3px;
+  .user-store-logo {
+    width: 46px;
+    height: 46px;
+    font-size: 19px;
+    border-radius: 12px;
+  }
+
+  .store-main-info h3 {
+    font-size: 16.5px;
+    line-height: 1.3;
+  }
+
+  .store-main-info p {
     font-size: 13px;
   }
 
+  .user-store-address {
+    padding: 11px 12px;
+    border-radius: 11px;
+  }
+
+  .user-store-address p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Rating overview stacks */
+  .rating-overview {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+  }
+
+  .vertical-divider {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+  }
+
+  .rating-label {
+    font-size: 10.5px;
+  }
+
+  .rating-number strong,
+  .my-rating-value strong {
+    font-size: 22px;
+  }
+
+  .rating-number span,
+  .my-rating-value span {
+    font-size: 16px;
+  }
+
+  .not-rated {
+    font-size: 13px;
+  }
+
+  /* Rate area */
+  .rate-heading {
+    margin-bottom: 10px;
+  }
+
+  .rate-heading h4 {
+    font-size: 14.5px;
+  }
+
+  .rate-heading p {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .rate-star {
+    font-size: 24px;
+  }
+
+  /* Rating buttons: comfortable grid */
+  .rating-buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .rating-button {
+    flex: 1 0 calc(20% - 8px);
+    min-width: 48px;
+    min-height: 48px;
+    padding: 10px 0;
+    font-size: 14px;
+    border-radius: 11px;
+  }
+
+  .rating-button:active:not(:disabled) {
+    background: #e2e8f0;
+    transform: translateY(0);
+  }
+
+  .rating-button.selected:active:not(:disabled) {
+    background: #2563eb;
+  }
+
+  .rating-scale {
+    font-size: 11.5px;
+    margin-top: 7px;
+  }
+
+  /* Dashboard panel & settings */
   .dashboard-panel {
-    padding: 22px;
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .panel-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .panel-heading h2,
+  .settings-panel h2 {
+    font-size: 18px;
   }
 
   .settings-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
+  .settings-panel form {
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .settings-panel label {
+    font-size: 13.5px;
+    gap: 6px;
+  }
+
+  .settings-panel input,
+  .settings-panel textarea {
+    min-height: 48px;
+    padding: 12px 13px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .settings-submit {
+    min-height: 48px;
+    padding: 13px 18px;
+    font-size: 15px;
+    border-radius: 10px;
+    width: 100%;
+  }
+
+  .settings-submit:active:not(:disabled) {
+    background: #334155;
+  }
+
+  .settings-hint {
+    font-size: 12px;
+  }
+
+  /* Footer */
   .user-footer {
-    margin-top: 28px;
+    margin-top: 26px;
+    padding-top: 16px;
+    font-size: 12px;
+    line-height: 1.55;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Toggle visible */
+  .mobile-menu-toggle {
+    display: block;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 120;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
+  }
+
+  .mobile-menu-toggle:active {
+    background: #f1f5f9;
   }
 }
-
 
 /* =========================================
    SMALL MOBILE
 ========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 480px) {
   .user-main {
-    padding: 16px;
-  }
-
-  .user-header {
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .user-header > div {
-    flex-basis: calc(100% - 55px);
+    padding: 14px 12px 22px;
   }
 
   .user-header h1 {
     font-size: 22px;
   }
 
-  .user-profile {
-    width: 100%;
-    border-radius: 14px;
-    padding: 9px 12px;
+  .user-header-subtitle {
+    font-size: 13px;
+  }
+
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
   }
 
   .welcome-banner {
-    padding: 20px;
-    border-radius: 15px;
-  }
-
-  .welcome-small {
-    font-size: 10px;
+    padding: 20px 16px;
   }
 
   .welcome-banner h2 {
@@ -1146,313 +1283,105 @@ body {
   }
 
   .search-title h2 {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .search-box {
     padding: 0 12px;
-    border-radius: 12px;
-  }
-
-  .search-box span {
-    font-size: 18px;
-    margin-right: 8px;
   }
 
   .search-box input {
     padding: 12px 0;
-    font-size: 14px;
-  }
-
-  .user-store-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    font-size: 14.5px;
   }
 
   .user-store-card {
-    padding: 20px;
-    border-radius: 16px;
-  }
-
-  .store-card-top {
-    flex-wrap: nowrap;
+    padding: 15px;
+    border-radius: 14px;
   }
 
   .user-store-logo {
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+    border-radius: 11px;
   }
 
   .store-main-info h3 {
-    font-size: 17px;
-  }
-
-  .user-store-address {
-    padding: 11px 12px;
-  }
-
-  .user-store-address p {
-    font-size: 13px;
-  }
-
-  .rating-overview {
-    padding: 12px 0;
+    font-size: 15.5px;
   }
 
   .rating-number strong,
   .my-rating-value strong {
-    font-size: 23px;
+    font-size: 21px;
   }
 
   .rating-button {
-    padding: 11px 4px;
-    font-size: 14px;
+    flex: 1 0 calc(20% - 6px);
+    min-width: 46px;
+    min-height: 46px;
+    font-size: 13.5px;
+    border-radius: 10px;
+  }
+
+  .rating-buttons {
+    gap: 6px;
   }
 
   .dashboard-panel {
-    padding: 18px;
-    border-radius: 15px;
-  }
-
-  .panel-heading {
-    flex-wrap: wrap;
-    margin-bottom: 18px;
+    padding: 15px 13px;
   }
 
   .panel-heading h2,
   .settings-panel h2 {
-    font-size: 19px;
-  }
-
-  .settings-grid {
-    gap: 16px;
-  }
-
-  .settings-panel form {
-    margin-top: 18px;
-    gap: 14px;
-  }
-
-  .user-empty {
-    padding: 40px 16px;
-    border-radius: 16px;
-  }
-
-  .empty-store-icon {
-    font-size: 52px;
-  }
-
-  .user-empty h3 {
-    font-size: 18px;
-  }
-
-  .user-empty p {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .user-footer {
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 12px;
-  }
-}
-
-
-/* =========================================
-   EXTRA SMALL MOBILE
-========================================= */
-
-@media (max-width: 380px) {
-  .user-main {
-    padding: 12px;
-  }
-
-  .user-sidebar {
-    padding: 20px 15px;
-  }
-
-  .user-header {
-    gap: 8px;
-  }
-
-  .user-header h1 {
-    font-size: 20px;
-  }
-
-  .user-header-subtitle {
-    font-size: 12px;
-  }
-
-  .mobile-menu-toggle {
-    font-size: 25px;
-    padding: 5px;
-  }
-
-  .welcome-banner {
-    padding: 17px;
-    gap: 8px;
-  }
-
-  .welcome-banner h2 {
     font-size: 17px;
-  }
-
-  .welcome-banner p {
-    font-size: 12px;
-  }
-
-  .welcome-star {
-    font-size: 29px;
-  }
-
-  .search-title h2 {
-    font-size: 16px;
-  }
-
-  .section-label {
-    font-size: 10px;
-  }
-
-  .store-total {
-    padding: 5px 10px;
-    font-size: 12px;
-  }
-
-  .user-store-card {
-    padding: 16px;
-    gap: 13px;
-  }
-
-  .user-store-logo {
-    width: 43px;
-    height: 43px;
-    font-size: 19px;
-  }
-
-  .store-main-info h3 {
-    font-size: 15px;
-  }
-
-  .store-main-info p {
-    font-size: 12px;
-  }
-
-  .rating-label {
-    font-size: 9px;
-  }
-
-  .rating-number strong,
-  .my-rating-value strong {
-    font-size: 20px;
-  }
-
-  .rating-number span,
-  .my-rating-value span {
-    font-size: 15px;
-  }
-
-  .vertical-divider {
-    margin: 0 7px;
-  }
-
-  .rating-button {
-    padding: 10px 2px;
-    font-size: 12px;
-    border-radius: 9px;
-  }
-
-  .rating-scale {
-    font-size: 10px;
-  }
-
-  .dashboard-panel {
-    padding: 15px;
   }
 
   .settings-panel input,
   .settings-panel textarea {
-    padding: 11px;
-    font-size: 13px;
+    font-size: 14.5px;
+    min-height: 46px;
   }
 
   .settings-submit {
-    width: 100%;
-    padding: 12px;
-  }
-}
-
-
-/* =========================================
-   VERY SMALL MOBILE
-========================================= */
-
-@media (max-width: 320px) {
-  .user-main {
-    padding: 10px;
+    min-height: 46px;
+    font-size: 14.5px;
   }
 
-  .user-header h1 {
-    font-size: 18px;
+  .user-footer {
+    font-size: 11.5px;
   }
 
-  .welcome-banner {
-    padding: 14px;
+  .user-sidebar {
+    width: 260px;
+    padding: 20px 15px;
   }
 
-  .welcome-banner h2 {
+  .user-brand {
+    padding-bottom: 18px;
+    margin-bottom: 16px;
+  }
+
+  .user-brand-icon {
+    font-size: 28px;
+  }
+
+  .user-brand h2 {
     font-size: 16px;
   }
 
-  .welcome-star {
-    font-size: 25px;
+  .user-nav-item,
+  .user-logout {
+    min-height: 46px;
+    font-size: 14px;
+    padding: 12px 14px;
   }
 
-  .user-store-card {
-    padding: 13px;
-  }
-
-  .rating-buttons {
-    gap: 4px;
-  }
-
-  .rating-button {
-    font-size: 11px;
-  }
-
-  .dashboard-panel {
-    padding: 13px;
-  }
-}
-
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-.user-nav-item:focus-visible,
-.user-logout:focus-visible,
-.mobile-menu-toggle:focus-visible,
-.rating-button:focus-visible,
-.clear-search:focus-visible,
-.clear-button:focus-visible,
-.settings-submit:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 3px;
-}
-
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .user-dashboard *,
-  .user-dashboard *::before,
-  .user-dashboard *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .mobile-menu-toggle {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+    top: 12px;
+    left: 12px;
   }
 }

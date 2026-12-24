@@ -1,4 +1,3 @@
-
 /* =========================================
    OWNER DASHBOARD - GLOBAL
 ========================================= */
@@ -976,7 +975,7 @@
 }
 
 /* =========================================
-   TABLET RESPONSIVE
+   TABLET
 ========================================= */
 
 @media (max-width: 1200px) {
@@ -992,6 +991,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   SMALL TABLET
+========================================= */
 
 @media (max-width: 850px) {
   .owner-sidebar {
@@ -1014,39 +1017,34 @@
 }
 
 /* =========================================
-   MOBILE RESPONSIVE
+   MOBILE  (desktop above untouched)
 ========================================= */
 
 @media (max-width: 700px) {
   .owner-page {
-    display: block;
-    width: 100%;
-    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
   }
 
-  /* Sidebar */
-
+  /* Sidebar becomes a compact top panel */
   .owner-sidebar {
     position: relative;
     width: 100%;
     min-height: auto;
-    height: auto;
-    top: auto;
-    left: auto;
-    bottom: auto;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
   }
 
   .owner-logo {
-    height: 72px;
-    padding: 14px 18px;
+    height: 70px;
+    padding: 14px 16px;
     gap: 11px;
   }
 
   .owner-logo-icon {
     width: 40px;
     height: 40px;
-    font-size: 19px;
+    font-size: 18px;
+    border-radius: 10px;
   }
 
   .owner-logo h2 {
@@ -1054,154 +1052,142 @@
   }
 
   .owner-logo span {
-    font-size: 10px;
+    font-size: 11px;
   }
 
-  /* Navigation */
-
+  /* Nav: comfortable grid, bigger tap targets */
   .owner-nav {
-    flex: none;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
-    padding: 13px;
-    overflow: visible;
+    padding: 12px 12px 6px;
   }
 
   .owner-nav-item {
-    min-width: 0;
-    min-height: 43px;
-    margin: 0;
-    padding: 0 10px;
-    gap: 9px;
-    border-radius: 8px;
-    font-size: 12px;
-  }
-
-  .owner-nav-item span {
-    width: 20px;
-    flex-shrink: 0;
-    font-size: 15px;
+    margin-bottom: 0;
+    min-height: 48px;
+    padding: 0 12px;
+    font-size: 14px;
+    border-radius: 10px;
   }
 
   .owner-nav-item:hover {
     transform: none;
   }
 
-  /* Logout */
+  .owner-nav-item:active {
+    background: #1f2937;
+  }
 
+  .owner-nav-item.active:active {
+    background: #ffffff;
+  }
+
+  /* Logout sits at the bottom of the sidebar panel, full-width */
   .owner-logout {
-    width: calc(100% - 26px);
-    height: 42px;
-    margin: 0 13px 13px;
-    padding: 0 12px;
-    border-radius: 8px;
-    font-size: 12px;
+    order: 99;
+    width: calc(100% - 24px);
+    height: 48px;
+    margin: 6px 12px 14px;
+    padding: 0 14px;
+    justify-content: center;
+    font-size: 14px;
+    border-radius: 10px;
   }
 
-  .owner-logout span {
-    font-size: 16px;
+  .owner-logout:active {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
   }
 
-  /* Main Content */
-
+  /* Main */
   .owner-main {
     width: 100%;
-    min-height: auto;
     margin-left: 0;
-    padding: 20px 15px;
+    padding: 18px 14px 24px;
   }
 
-  /* Header */
-
   .owner-header {
-    min-height: auto;
     flex-direction: column;
     align-items: stretch;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 14px;
+    margin-bottom: 18px;
   }
 
   .owner-label {
     font-size: 10px;
+    margin-bottom: 4px;
   }
 
   .owner-header h1 {
     font-size: 26px;
-    letter-spacing: -0.5px;
+    line-height: 1.2;
   }
 
   .owner-header > div > p {
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 13px;
+    margin-top: 6px;
   }
 
   .owner-profile {
     width: 100%;
     min-width: 0;
-    padding: 10px 12px;
-    border-radius: 11px;
+    padding: 9px 12px;
   }
 
   .owner-avatar {
     width: 38px;
     height: 38px;
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .owner-profile strong {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .owner-profile span {
-    font-size: 10px;
+    font-size: 11px;
   }
 
-  /* Welcome */
-
+  /* Welcome banner */
   .owner-welcome {
-    min-height: 125px;
-    margin-bottom: 18px;
-    padding: 20px;
-    border-radius: 13px;
-  }
-
-  .owner-welcome span {
-    font-size: 9px;
+    min-height: 130px;
+    padding: 20px 18px;
+    border-radius: 14px;
+    gap: 14px;
   }
 
   .owner-welcome h2 {
     font-size: 20px;
-    line-height: 1.35;
+    line-height: 1.3;
   }
 
   .owner-welcome p {
-    font-size: 11px;
-    line-height: 1.5;
+    font-size: 12.5px;
   }
 
   .welcome-icon {
-    width: 53px;
-    height: 53px;
+    width: 54px;
+    height: 54px;
     margin-right: 0;
-    border-radius: 13px;
-    font-size: 22px;
+    border-radius: 14px;
+    font-size: 23px;
+    flex-shrink: 0;
   }
 
-  /* Statistics */
-
+  /* Stats: 2 columns, tighter */
   .owner-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
     margin-bottom: 20px;
   }
 
   .owner-stat-card {
-    min-width: 0;
-    min-height: 88px;
-    padding: 12px;
-    gap: 10px;
-    border-radius: 12px;
+    min-height: 92px;
+    padding: 14px;
+    gap: 11px;
+    border-radius: 14px;
   }
 
   .owner-stat-card:hover {
@@ -1209,63 +1195,53 @@
   }
 
   .stat-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    font-size: 16px;
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
   }
 
   .owner-stat-card span {
-    font-size: 9px;
-    line-height: 1.4;
+    font-size: 10.5px;
   }
 
   .owner-stat-card strong {
-    font-size: 20px;
-    margin-top: 4px;
+    font-size: 21px;
   }
 
-  /* Messages */
-
-  .owner-message {
-    padding: 11px 12px;
-    font-size: 11px;
-    line-height: 1.5;
-  }
-
-  /* Section Heading */
-
+  /* Section heading: stack refresh button */
   .section-heading {
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     gap: 10px;
     margin-bottom: 14px;
   }
 
-  .section-heading > div span {
-    font-size: 9px;
-  }
-
   .section-heading h2 {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .refresh-button {
-    min-height: 35px;
-    padding: 0 11px;
-    font-size: 10px;
-    white-space: nowrap;
+    width: 100%;
+    min-height: 46px;
+    font-size: 13px;
+    border-radius: 10px;
   }
 
-  /* Store Cards */
+  .refresh-button:active {
+    background: #111827;
+    border-color: #111827;
+    color: #ffffff;
+  }
 
+  /* Store cards: full width, stacked info */
   .owner-stores {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 15px;
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .owner-store-card {
     width: 100%;
-    border-radius: 13px;
+    border-radius: 14px;
   }
 
   .owner-store-card:hover {
@@ -1273,129 +1249,88 @@
   }
 
   .store-header {
-    min-height: 70px;
-    padding: 14px;
-    gap: 10px;
+    min-height: 72px;
+    padding: 14px 16px;
+    gap: 11px;
   }
 
   .store-icon {
-    width: 39px;
-    height: 39px;
-    font-size: 17px;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
   }
 
   .store-title h2 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .store-title span {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .rating-badge {
-    padding: 6px 8px;
-    font-size: 10px;
-  }
-
-  /* Store Information */
-
-  .store-info {
-    padding: 14px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px 10px;
-  }
-
-  .info-item {
-    gap: 8px;
-  }
-
-  .info-item > span {
-    width: 27px;
-    height: 27px;
-    font-size: 11px;
-  }
-
-  .info-item small {
-    font-size: 8px;
-  }
-
-  .info-item p {
-    font-size: 10px;
-    line-height: 1.5;
-  }
-
-  /* Rating Summary */
-
-  .rating-summary {
-    padding: 14px;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .rating-summary > div {
-    padding: 0 10px;
-  }
-
-  .rating-summary span {
-    font-size: 9px;
-  }
-
-  .rating-summary strong {
-    font-size: 19px;
-  }
-
-  .rating-summary strong small {
-    font-size: 10px;
-  }
-
-  /* Ratings */
-
-  .ratings-section {
-    padding: 15px 14px;
-  }
-
-  .ratings-heading {
-    gap: 8px;
-    margin-bottom: 11px;
-  }
-
-  .ratings-heading h3 {
+    padding: 6px 9px;
     font-size: 12px;
   }
 
-  .ratings-heading p {
+  .store-info {
+    padding: 14px 16px;
+    gap: 13px;
+  }
+
+  .info-item > span {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .info-item small {
     font-size: 9px;
+  }
+
+  .info-item p {
+    font-size: 11.5px;
+  }
+
+  .rating-summary {
+    padding: 14px 16px;
+  }
+
+  .rating-summary strong {
+    font-size: 20px;
+  }
+
+  .ratings-section {
+    padding: 14px 16px 18px;
+  }
+
+  .ratings-heading {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ratings-heading h3 {
+    font-size: 13px;
+  }
+
+  .ratings-heading p {
+    font-size: 10px;
   }
 
   .review-count {
-    padding: 5px 7px;
-    font-size: 8px;
-  }
-
-  .ratings-table-wrapper {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    border-radius: 8px;
-  }
-
-  .ratings-table {
-    min-width: 540px;
-  }
-
-  .ratings-table th {
-    padding: 10px;
-    font-size: 8px;
-  }
-
-  .ratings-table td {
-    padding: 10px;
     font-size: 9px;
+    padding: 5px 8px;
   }
 
-  /* Settings */
+  /* Table remains horizontally scrollable — already handled */
+  .ratings-table-wrapper {
+    border-radius: 9px;
+  }
 
+  /* Settings card */
   .owner-content > .owner-store-card {
-    padding: 17px;
-    margin-bottom: 15px;
+    padding: 16px;
+    border-radius: 14px;
   }
 
   .owner-settings-form {
@@ -1404,59 +1339,71 @@
   }
 
   .owner-settings-form label {
-    font-size: 11px;
+    font-size: 12.5px;
   }
 
   .owner-settings-form input,
   .owner-settings-form textarea {
-    min-height: 43px;
-    padding: 10px 12px;
-    font-size: 12px;
+    min-height: 48px;
+    font-size: 15px;
+    border-radius: 10px;
+    padding: 12px 13px;
   }
 
   .owner-settings-form textarea {
-    min-height: 80px;
+    min-height: 95px;
   }
 
   .owner-settings-form button {
     width: 100%;
-    min-height: 43px;
-    font-size: 12px;
+    min-height: 48px;
+    font-size: 14px;
+    border-radius: 10px;
+    margin-top: 6px;
   }
 
-  /* Loading */
-
-  .owner-loading {
-    min-height: 180px;
+  .owner-settings-form button:active {
+    background: #374151;
+    transform: translateY(0);
   }
 
-  /* Empty State */
+  /* Loading / empty */
+  .owner-loading,
+  .owner-empty {
+    min-height: 200px;
+    border-radius: 14px;
+  }
 
   .owner-empty {
-    min-height: 230px;
     padding: 30px 16px;
   }
 
   .empty-icon {
-    width: 55px;
-    height: 55px;
-    font-size: 23px;
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+    border-radius: 14px;
   }
 
   .owner-empty h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .owner-empty p {
-    font-size: 11px;
+    font-size: 12px;
   }
 
-  /* Footer */
+  .owner-message {
+    font-size: 12.5px;
+    padding: 12px 13px;
+    border-radius: 9px;
+  }
 
   .owner-footer {
     margin-top: 22px;
-    padding: 15px 5px;
-    font-size: 10px;
+    padding-top: 16px;
+    font-size: 11px;
+    line-height: 1.6;
   }
 }
 
@@ -1465,91 +1412,104 @@
 ========================================= */
 
 @media (max-width: 480px) {
-  .owner-main {
-    padding: 17px 12px;
+  /* Single-column nav for very small screens */
+  .owner-nav {
+    grid-template-columns: 1fr;
+    gap: 7px;
   }
 
   .owner-logo {
-    height: 66px;
-    padding: 12px 15px;
+    height: 64px;
+    padding: 12px 14px;
   }
 
-  .owner-nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    padding: 11px;
+  .owner-logo-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    border-radius: 9px;
   }
 
-  .owner-nav-item {
-    min-height: 41px;
-    padding: 0 8px;
-    font-size: 11px;
-    gap: 7px;
+  .owner-logo h2 {
+    font-size: 15px;
   }
 
-  .owner-nav-item span {
-    width: 18px;
-    font-size: 14px;
+  .owner-logo span {
+    font-size: 10.5px;
+  }
+
+  .owner-main {
+    padding: 16px 12px 22px;
   }
 
   .owner-header h1 {
     font-size: 23px;
   }
 
+  .owner-header > div > p {
+    font-size: 12.5px;
+  }
+
+  .owner-profile {
+    padding: 8px 11px;
+    gap: 10px;
+  }
+
+  .owner-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .owner-profile strong {
+    font-size: 12.5px;
+  }
+
+  .owner-profile span {
+    font-size: 10.5px;
+  }
+
   .owner-welcome {
-    min-height: 115px;
-    padding: 17px;
-  }
-
-  .owner-welcome h2 {
-    font-size: 18px;
-  }
-
-  .owner-welcome p {
-    font-size: 10px;
+    align-items: flex-start;
+    padding: 18px 16px;
+    min-height: 120px;
   }
 
   .welcome-icon {
     display: none;
   }
 
+  .owner-welcome h2 {
+    font-size: 19px;
+  }
+
+  .owner-welcome p {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  /* Stats: single column */
   .owner-stats {
-    gap: 9px;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .owner-stat-card {
-    min-height: 82px;
-    padding: 10px;
-    gap: 8px;
+    min-height: 84px;
+    padding: 13px 14px;
   }
 
   .stat-icon {
-    width: 33px;
-    height: 33px;
-    font-size: 14px;
-  }
-
-  .owner-stat-card span {
-    font-size: 8px;
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
   }
 
   .owner-stat-card strong {
-    font-size: 18px;
+    font-size: 20px;
   }
 
-  .store-header {
-    padding: 12px;
-  }
-
-  .store-title h2 {
-    font-size: 13px;
-  }
-
-  .rating-badge {
-    font-size: 9px;
-    padding: 5px 7px;
-  }
-
+  /* Store info & rating summary stack */
   .store-info {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -1561,7 +1521,7 @@
   }
 
   .rating-summary > div:first-child {
-    padding: 0 0 11px;
+    padding: 0 0 12px;
     border-right: none;
     border-bottom: 1px solid #e5e7eb;
   }
@@ -1575,82 +1535,71 @@
     align-items: flex-start;
   }
 
+  .refresh-button {
+    padding: 0 12px;
+    min-height: 44px;
+    font-size: 12.5px;
+  }
+
   .owner-content > .owner-store-card {
     padding: 14px;
   }
 
+  .owner-settings-form input,
+  .owner-settings-form textarea {
+    font-size: 14.5px;
+  }
+
+  .owner-settings-form button {
+    width: 100%;
+    min-height: 46px;
+    font-size: 13.5px;
+  }
+
   .section-heading h2 {
-    font-size: 17px;
-  }
-}
-
-/* =========================================
-   EXTRA SMALL MOBILE
-========================================= */
-
-@media (max-width: 360px) {
-  .owner-main {
-    padding: 14px 9px;
+    font-size: 18px;
   }
 
-  .owner-logo h2 {
-    font-size: 15px;
-  }
-
-  .owner-nav {
-    grid-template-columns: 1fr;
-    padding: 10px;
-  }
-
-  .owner-nav-item {
-    min-height: 39px;
-    font-size: 11px;
-  }
-
-  .owner-header h1 {
-    font-size: 21px;
-  }
-
-  .owner-welcome {
-    padding: 15px;
-  }
-
-  .owner-welcome h2 {
-    font-size: 17px;
-  }
-
-  .owner-stat-card {
-    padding: 9px;
-  }
-
-  .owner-stat-card strong {
-    font-size: 17px;
+  .owner-store-card {
+    border-radius: 13px;
   }
 
   .store-header {
-    gap: 8px;
+    min-height: 66px;
+    padding: 12px 14px;
   }
 
   .store-icon {
-    width: 34px;
-    height: 34px;
-    font-size: 15px;
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
   }
 
   .store-title h2 {
-    font-size: 12px;
+    font-size: 14.5px;
   }
 
   .rating-badge {
-    padding: 5px 6px;
-    font-size: 8px;
+    padding: 5px 8px;
+    font-size: 11.5px;
   }
 
   .ratings-section {
-    padding: 12px 10px;
+    padding: 13px 14px 16px;
   }
 
-  .section-heading h2 {
-    font-size: 16px;
+  .owner-empty {
+    padding: 26px 14px;
+    min-height: 180px;
+  }
+
+  .empty-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
+
+  .owner-footer {
+    font-size: 10.5px;
   }
 }
