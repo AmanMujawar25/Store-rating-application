@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -5,6 +6,7 @@ const cors = require("cors");
 
 const pool = require("./config/db");
 
+// Routes
 const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const storeRoutes = require("./routes/storeRoutes");
@@ -14,7 +16,7 @@ const ownerRoutes = require("./routes/ownerRoutes");
 const app = express();
 
 // ===============================
-// Middleware
+// CORS Configuration
 // ===============================
 
 app.use(cors({
@@ -26,6 +28,10 @@ app.use(cors({
     credentials: true
 }));
 
+// ===============================
+// Middleware
+// ===============================
+
 app.use(express.json());
 
 // ===============================
@@ -33,13 +39,13 @@ app.use(express.json());
 // ===============================
 
 app.get("/", (req, res) => {
-    res.json({
+    res.status(200).json({
         message: "Store Rating API is running"
     });
 });
 
 // ===============================
-// Database Test
+// Test Database Route
 // ===============================
 
 app.get("/api/test-db", async (req, res) => {
@@ -71,7 +77,7 @@ app.use("/api/ratings", ratingRoutes);
 app.use("/api/owner", ownerRoutes);
 
 // ===============================
-// 404 Handler
+// 404 Route
 // ===============================
 
 app.use((req, res) => {
@@ -81,7 +87,7 @@ app.use((req, res) => {
 });
 
 // ===============================
-// Server
+// Start Server
 // ===============================
 
 const PORT = process.env.PORT || 5000;
