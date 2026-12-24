@@ -14,7 +14,7 @@ const ownerRoutes = require("./routes/ownerRoutes");
 const app = express();
 
 // ===============================
-// CORS Configuration
+// Middleware
 // ===============================
 
 app.use(cors({
@@ -29,7 +29,7 @@ app.use(cors({
 app.use(express.json());
 
 // ===============================
-// Test Route
+// Home Route
 // ===============================
 
 app.get("/", (req, res) => {
@@ -46,7 +46,7 @@ app.get("/api/test-db", async (req, res) => {
     try {
         const result = await pool.query("SELECT NOW()");
 
-        res.json({
+        res.status(200).json({
             message: "PostgreSQL connection successful",
             time: result.rows[0].now
         });
