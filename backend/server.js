@@ -17,7 +17,14 @@ const app = express();
 // Middleware
 // ===============================
 
-app.use(cors());
+app.use(cors({
+    origin: [
+        "https://store-rating-backend-3bka.onrender.com"
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true
+}));
+
 app.use(express.json());
 
 // ===============================

@@ -1,5 +1,7 @@
+
 const pool = require("../config/db");
 
+// Submit or Update Rating
 const submitRating = async (req, res) => {
     try {
         const { store_id, rating } = req.body;
@@ -11,7 +13,11 @@ const submitRating = async (req, res) => {
             });
         }
 
-        if (rating < 1 || rating > 5 || !Number.isInteger(Number(rating))) {
+        if (
+            rating < 1 ||
+            rating > 5 ||
+            !Number.isInteger(Number(rating))
+        ) {
             return res.status(400).json({
                 message: "Rating must be an integer between 1 and 5"
             });
@@ -73,6 +79,50 @@ const submitRating = async (req, res) => {
     }
 };
 
+
+// Get Logged-in User's Ratings
+const getMyRatings = async (req, res) => {
+    try {
+        const userId = req.user.userId;
+
+        const result = await pool.query(
+            `SELECT
+                r.id,
+                r.store_id,
+                r.rating,
+                r.created_at,
+                r.updated_at,
+                s.name,
+                s.email,
+                s.address,
+                COALESCE((
+                    SELECT AVG(all_ratings.rating)
+                    FROM ratings all_ratings
+                    WHERE all_ratings.store_id = s.id
+                ), 0) AS overall_rating
+             FROM ratings r
+             INNER JOIN stores s ON s.id = r.store_id
+             WHERE r.user_id = $1
+             ORDER BY r.updated_at DESC NULLS LAST,
+                      r.created_at DESC`,
+            [userId]
+        );
+
+        res.status(200).json({
+            ratings: result.rows
+        });
+
+    } catch (error) {
+        console.error("Get my ratings error:", error);
+
+        res.status(500).json({
+            message: "Failed to fetch your ratings"
+        });
+    }
+};
+
+
 module.exports = {
-    submitRating
+    submitRating,
+    getMyRatings
 };

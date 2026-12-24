@@ -32,6 +32,7 @@ const getOwnerDashboard = async (req, res) => {
         const ratingsResult = await pool.query(
             `SELECT
                 r.id,
+                r.store_id,
                 r.rating,
                 r.created_at,
                 u.id AS user_id,
