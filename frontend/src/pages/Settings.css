@@ -1,478 +1,312 @@
-/* Settings.css - Complete styling for settings page */
+/* ===== Settings.css ===== */
 
-/* --- Reset & Base --- */
-* {
-  margin: 0;
-  padding: 0;
+.settings-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f6f8fc 0%, #eef2f9 100%);
+  padding: 24px 20px 40px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #1e293b;
   box-sizing: border-box;
 }
 
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #f0f4f8;
-  color: #0f172a;
+.settings-page *,
+.settings-page *::before,
+.settings-page *::after {
+  box-sizing: border-box;
 }
 
-/* --- Settings Page Layout --- */
-.settings-page {
-  padding: 32px 40px 24px;
-  max-width: 800px;
-  margin: 0 auto;
-  min-height: 100vh;
-}
-
-/* --- Header --- */
+/* Header */
 .settings-header {
+  max-width: 720px;
+  margin: 0 auto 22px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #e2e8f0;
-  margin-bottom: 32px;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
 }
 
 .settings-header h1 {
-  font-size: 28px;
+  margin: 0 0 4px;
+  font-size: 1.6rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #1e293b;
+  line-height: 1.2;
 }
 
 .settings-header p {
+  margin: 0;
+  font-size: 0.88rem;
   color: #64748b;
-  font-size: 15px;
-  margin-top: 4px;
+  line-height: 1.5;
 }
 
 .back-dashboard-btn {
-  padding: 10px 20px;
-  background: #f1f5f9;
-  border: none;
-  border-radius: 12px;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: #1e293b;
+  font-family: inherit;
   cursor: pointer;
   transition: all 0.2s ease;
-  font-family: inherit;
-  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  flex-shrink: 0;
 }
 
 .back-dashboard-btn:hover {
-  background: #e2e8f0;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
   transform: translateX(-2px);
 }
 
-/* --- Settings Container --- */
+/* Container */
 .settings-container {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
-/* --- Settings Card --- */
+/* Card */
 .settings-card {
   background: #ffffff;
-  border-radius: 20px;
-  padding: 32px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef2f7;
+  border-radius: 18px;
+  padding: 28px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
 }
 
 .settings-card-header {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 14px;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #eef2f7;
 }
 
 .settings-icon {
   width: 52px;
   height: 52px;
-  background: #f1f5f9;
-  border-radius: 16px;
+  border-radius: 14px;
+  background: #eef2ff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 1.4rem;
   flex-shrink: 0;
 }
 
 .settings-card-header h2 {
-  font-size: 20px;
+  margin: 0 0 3px;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #1e293b;
 }
 
 .settings-card-header p {
-  font-size: 14px;
+  margin: 0;
+  font-size: 0.85rem;
   color: #64748b;
-  margin-top: 2px;
+  line-height: 1.45;
 }
 
-/* --- Messages --- */
-.success-message {
-  padding: 14px 18px;
-  background: #dcfce7;
-  color: #166534;
-  border-radius: 12px;
-  border: 1px solid #bbf7d0;
-  margin-bottom: 20px;
-  font-size: 14px;
-  font-weight: 500;
+/* Messages */
+.success-message,
+.error-message {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.success-message {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
 }
 
 .error-message {
-  padding: 14px 18px;
-  background: #fee2e2;
-  color: #991b1b;
-  border-radius: 12px;
+  background: #fef2f2;
+  color: #b91c1c;
   border: 1px solid #fecaca;
-  margin-bottom: 20px;
-  font-size: 14px;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
-/* --- Password Form --- */
+/* Form */
 .password-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .form-group label {
-  font-size: 14px;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: #1e293b;
-  letter-spacing: 0.3px;
+  color: #334155;
 }
 
 .form-group input {
-  padding: 14px 18px;
-  border: 2px solid #e2e8f0;
-  border-radius: 14px;
-  font-size: 15px;
-  color: #0f172a;
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid #e2e8f0;
   background: #f8fafc;
-  transition: all 0.2s ease;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.92rem;
+  color: #1e293b;
   font-family: inherit;
-}
-
-.form-group input:focus {
   outline: none;
-  border-color: #3b82f6;
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.10);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .form-group input::placeholder {
-  color: #94a3b8;
+  color: #a3b1c6;
+}
+
+.form-group input:hover {
+  border-color: #cbd5e1;
+}
+
+.form-group input:focus {
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
 }
 
 .form-group small {
-  font-size: 13px;
+  font-size: 0.76rem;
   color: #94a3b8;
-  margin-top: 4px;
-  padding-left: 4px;
+  line-height: 1.45;
 }
 
-/* --- Change Password Button --- */
+/* Button */
 .change-password-btn {
-  padding: 16px 24px;
-  background: #0f172a;
-  color: #ffffff;
+  align-self: flex-start;
+  height: 46px;
   border: none;
-  border-radius: 40px;
-  font-size: 16px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  font-size: 0.9rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
   font-family: inherit;
-  margin-top: 8px;
+  cursor: pointer;
+  padding: 0 26px;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+  margin-top: 4px;
 }
 
 .change-password-btn:hover:not(:disabled) {
-  background: #1e293b;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.20);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(79, 70, 229, 0.38);
+}
+
+.change-password-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .change-password-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.7;
   cursor: not-allowed;
-  transform: none;
+  box-shadow: none;
 }
 
-/* --- Loading State --- */
-.change-password-btn.loading {
-  position: relative;
-  color: transparent;
-}
+/* ===== Responsive ===== */
 
-.change-password-btn.loading::after {
-  content: '';
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border: 3px solid #ffffff;
-  border-top-color: transparent;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* --- Focus Visible for Accessibility --- */
-.form-group input:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-.change-password-btn:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-/* =========================================
-   TABLET  (desktop above untouched)
-========================================= */
-
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .settings-page {
-    padding: 20px 18px 26px;
-    display: flex;
-    flex-direction: column;
+    padding: 16px 14px 30px;
   }
 
-  /* Header stacks */
   .settings-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    padding-bottom: 18px;
-    margin-bottom: 20px;
   }
 
   .settings-header h1 {
-    font-size: 25px;
-    line-height: 1.2;
-  }
-
-  .settings-header p {
-    font-size: 14px;
-    margin-top: 5px;
-  }
-
-  /* Back button -> moved to the BOTTOM on mobile */
-  .back-dashboard-btn {
-    order: 99;
-    width: 100%;
-    min-height: 48px;
-    padding: 14px 20px;
-    margin-top: 18px;
-    text-align: center;
-    font-size: 15px;
-    border-radius: 12px;
-    transform: none;
-    background: #ffffff;
-    border: 1px solid #d7dee6;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-  }
-
-  .back-dashboard-btn:hover {
-    transform: none;
-  }
-
-  .back-dashboard-btn:active {
-    background: #eef2f6;
-    border-color: #b9c4cf;
-  }
-
-  /* Container */
-  .settings-container {
-    gap: 18px;
-  }
-
-  /* Card */
-  .settings-card {
-    padding: 22px 20px;
-    border-radius: 18px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.055);
-  }
-
-  .settings-card-header {
-    flex-direction: row;
-    align-items: center;
-    gap: 13px;
-    margin-bottom: 20px;
-  }
-
-  .settings-icon {
-    width: 46px;
-    height: 46px;
-    font-size: 23px;
-    border-radius: 14px;
-  }
-
-  .settings-card-header h2 {
-    font-size: 18px;
-    line-height: 1.3;
-  }
-
-  .settings-card-header p {
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 3px;
-  }
-
-  /* Messages */
-  .success-message,
-  .error-message {
-    padding: 13px 15px;
-    font-size: 13.5px;
-    border-radius: 11px;
-    margin-bottom: 16px;
-    line-height: 1.5;
-  }
-
-  /* Form */
-  .password-form {
-    gap: 16px;
-  }
-
-  .form-group {
-    gap: 7px;
-  }
-
-  .form-group label {
-    font-size: 14px;
-  }
-
-  .form-group input {
-    min-height: 50px;
-    padding: 13px 15px;
-    font-size: 15px;
-    border-radius: 13px;
-  }
-
-  .form-group small {
-    font-size: 12.5px;
-    line-height: 1.45;
-    padding-left: 2px;
-  }
-
-  /* Change password button */
-  .change-password-btn {
-    width: 100%;
-    min-height: 52px;
-    padding: 15px 22px;
-    font-size: 15.5px;
-    border-radius: 14px;
-    margin-top: 4px;
-  }
-
-  .change-password-btn:active:not(:disabled) {
-    background: #1e293b;
-    transform: translateY(0);
-    box-shadow: none;
-  }
-}
-
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media (max-width: 480px) {
-  .settings-page {
-    padding: 14px 12px 22px;
-  }
-
-  .settings-header {
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-  }
-
-  .settings-header h1 {
-    font-size: 22px;
-  }
-
-  .settings-header p {
-    font-size: 13px;
+    font-size: 1.35rem;
   }
 
   .back-dashboard-btn {
-    min-height: 46px;
-    font-size: 14.5px;
-    padding: 13px 18px;
-    margin-top: 16px;
+    width: 100%;
+    justify-content: center;
   }
 
   .settings-card {
-    padding: 16px 15px;
+    padding: 22px 18px;
     border-radius: 16px;
   }
 
-  .settings-icon {
-    width: 42px;
-    height: 42px;
-    font-size: 21px;
-    border-radius: 12px;
+  .settings-card-header {
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
   }
 
-  .settings-card-header {
-    gap: 11px;
-    margin-bottom: 16px;
+  .settings-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    border-radius: 12px;
   }
 
   .settings-card-header h2 {
-    font-size: 17px;
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .settings-page {
+    padding: 12px 10px 24px;
   }
 
-  .settings-card-header p {
-    font-size: 12.5px;
+  .settings-card {
+    padding: 18px 14px;
+    border-radius: 14px;
   }
 
-  .success-message,
-  .error-message {
-    padding: 12px 13px;
-    font-size: 13px;
-    border-radius: 10px;
-    margin-bottom: 14px;
+  .settings-header h1 {
+    font-size: 1.25rem;
   }
 
-  .password-form {
-    gap: 14px;
+  .settings-header p {
+    font-size: 0.82rem;
   }
 
-  .form-group input {
-    min-height: 48px;
-    padding: 12px 14px;
-    font-size: 14.5px;
-    border-radius: 12px;
-  }
-
-  .form-group small {
-    font-size: 12px;
+  .form-group input,
+  .change-password-btn {
+    height: 44px;
+    font-size: 0.86rem;
   }
 
   .change-password-btn {
-    min-height: 50px;
-    padding: 14px 20px;
-    font-size: 15px;
-    border-radius: 12px;
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .form-group label {
+    font-size: 0.82rem;
+  }
+
+  .form-group small {
+    font-size: 0.72rem;
   }
 }

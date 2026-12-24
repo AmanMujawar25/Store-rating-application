@@ -1,568 +1,420 @@
-/* ================================
-   RATINGS PAGE
-================================ */
+/* ===== Ratings.css ===== */
 
 .ratings-page {
-    min-height: 100vh;
-    background: #f5f7fb;
-    padding: 30px;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #1f2937;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f6f8fc 0%, #eef2f9 100%);
+  padding: 24px 20px 40px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+  box-sizing: border-box;
 }
 
+.ratings-page *,
+.ratings-page *::before,
+.ratings-page *::after {
+  box-sizing: border-box;
+}
 
-/* ================================
-   HEADER
-================================ */
-
+/* Header */
 .ratings-header {
-    max-width: 1400px;
-    margin: 0 auto 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
 }
 
 .ratings-header h1 {
-    margin: 0;
-    font-size: 32px;
-    font-weight: 700;
-    color: #111827;
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.2;
 }
 
 .ratings-header p {
-    margin: 7px 0 0;
-    color: #6b7280;
-    font-size: 15px;
-    font-style: italic;
+  margin: 0;
+  font-size: 0.88rem;
+  color: #64748b;
+  line-height: 1.5;
 }
 
-
-/* ================================
-   BACK TO DASHBOARD BUTTON
-================================ */
-
 .back-dashboard-btn {
-    border: 1px solid #d1d5db;
-    background: #ffffff;
-    color: #374151;
-    padding: 11px 18px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  flex-shrink: 0;
 }
 
 .back-dashboard-btn:hover {
-    background: #f3f4f6;
-    border-color: #9ca3af;
-    transform: translateY(-1px);
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
+  transform: translateX(-2px);
 }
 
-.back-dashboard-btn:active {
-    transform: translateY(0);
-}
-
-
-/* ================================
-   MAIN CONTAINER
-================================ */
-
+/* Container */
 .ratings-container {
-    max-width: 1400px;
-    margin: 0 auto;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-
-/* ================================
-   FILTER CARD
-================================ */
-
+/* Filter card */
 .filter-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 22px;
-    display: grid;
-    grid-template-columns: minmax(250px, 1fr) 180px 180px 180px auto;
-    gap: 18px;
-    align-items: end;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+  background: #ffffff;
+  border: 1px solid #eef2f7;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
 }
 
 .filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
 .filter-group label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #374151;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #64748b;
 }
 
 .filter-group input,
 .filter-group select {
-    width: 100%;
-    height: 42px;
-    box-sizing: border-box;
-    border: 1px solid #d1d5db;
-    border-radius: 7px;
-    padding: 0 12px;
-    background: #ffffff;
-    color: #374151;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+  height: 42px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  color: #1e293b;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .filter-group input::placeholder {
-    color: #9ca3af;
+  color: #a3b1c6;
+}
+
+.filter-group input:hover,
+.filter-group select:hover {
+  border-color: #cbd5e1;
 }
 
 .filter-group input:focus,
 .filter-group select:focus {
-    border-color: #6b7280;
-    box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.10);
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
 }
 
-
-/* ================================
-   CLEAR BUTTON
-================================ */
+.filter-group select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px 14px;
+}
 
 .clear-btn {
-    height: 42px;
-    padding: 0 18px;
-    border: 1px solid #d1d5db;
-    border-radius: 7px;
-    background: #f9fafb;
-    color: #374151;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
+  height: 42px;
+  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 10px;
+  padding: 0 18px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .clear-btn:hover {
-    background: #e5e7eb;
-    border-color: #9ca3af;
+  background: #e2e8f0;
+  color: #1e293b;
 }
 
-
-/* ================================
-   ERROR MESSAGE
-================================ */
-
+/* Error message */
 .error-message {
-    background: #fef2f2;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
-    border-radius: 8px;
-    padding: 13px 16px;
-    margin-bottom: 20px;
-    font-size: 14px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
-
-/* ================================
-   RATINGS CARD
-================================ */
-
+/* Ratings card */
 .ratings-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  background: #ffffff;
+  border: 1px solid #eef2f7;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
 }
-
-
-/* ================================
-   CARD HEADER
-================================ */
 
 .ratings-card-header {
-    padding: 22px 24px;
-    border-bottom: 1px solid #e5e7eb;
-    background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #eef2f7;
 }
 
 .ratings-card-header h2 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 700;
-    color: #111827;
+  margin: 0 0 3px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
 }
 
 .ratings-card-header p {
-    margin: 6px 0 0;
-    font-size: 13px;
-    color: #6b7280;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748b;
 }
 
+/* Loading / empty */
+.loading,
+.no-data {
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px dashed #dbe3ef;
+  border-radius: 12px;
+}
 
-/* ================================
-   TABLE
-================================ */
-
+/* Table wrapper */
 .table-wrapper {
-    width: 100%;
-    overflow-x: auto;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #eef2f7;
+  -webkit-overflow-scrolling: touch;
 }
 
 .ratings-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 850px;
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+  font-size: 0.86rem;
 }
 
 .ratings-table thead {
-    background: #f9fafb;
+  background: #f8fafc;
 }
 
 .ratings-table th {
-    padding: 14px 18px;
-    text-align: left;
-    font-size: 12px;
-    font-weight: 700;
-    color: #6b7280;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    border-bottom: 1px solid #e5e7eb;
-    white-space: nowrap;
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #64748b;
+  white-space: nowrap;
+  border-bottom: 1px solid #eef2f7;
 }
 
 .ratings-table td {
-    padding: 16px 18px;
-    border-bottom: 1px solid #f0f1f3;
-    font-size: 14px;
-    color: #4b5563;
-    vertical-align: middle;
-}
-
-.ratings-table tbody tr {
-    transition: background 0.2s ease;
-}
-
-.ratings-table tbody tr:hover {
-    background: #f9fafb;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
 }
 
 .ratings-table tbody tr:last-child td {
-    border-bottom: none;
+  border-bottom: none;
 }
 
-
-/* ================================
-   CUSTOMER NAME
-================================ */
+.ratings-table tbody tr:hover {
+  background: #fafbff;
+}
 
 .ratings-table td strong {
-    color: #111827;
-    font-weight: 600;
+  font-weight: 600;
+  color: #1e293b;
 }
 
-
-/* ================================
-   RATING CELL
-================================ */
-
+/* Rating cell */
 .rating-cell {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .stars {
-    display: flex;
-    gap: 2px;
+  display: inline-flex;
+  gap: 2px;
+  font-size: 0.95rem;
+  line-height: 1;
 }
 
 .star {
-    font-size: 17px;
-    color: #d1d5db;
+  color: #e2e8f0;
 }
 
 .star.active {
-    color: #f59e0b;
+  color: #f59e0b;
 }
 
 .rating-cell > span:last-child {
-    font-size: 13px;
-    font-weight: 600;
-    color: #4b5563;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
 }
 
+/* ===== Responsive ===== */
 
-/* ================================
-   LOADING
-================================ */
+@media (max-width: 960px) {
+  .filter-card {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
 
-.loading {
-    min-height: 180px;
-    display: flex;
+  .search-group {
+    grid-column: 1 / -1;
+  }
+
+  .clear-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .ratings-page {
+    padding: 16px 12px 30px;
+  }
+
+  .ratings-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .ratings-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .back-dashboard-btn {
+    width: 100%;
     justify-content: center;
-    align-items: center;
-    color: #6b7280;
-    font-size: 15px;
+  }
+
+  .filter-card {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .ratings-card {
+    padding: 16px 14px;
+  }
+
+  .ratings-card-header h2 {
+    font-size: 1rem;
+  }
+
+  .ratings-table {
+    min-width: 620px;
+    font-size: 0.8rem;
+  }
+
+  .ratings-table th,
+  .ratings-table td {
+    padding: 10px;
+  }
+
+  .stars {
+    font-size: 0.85rem;
+  }
 }
 
+@media (max-width: 420px) {
+  .ratings-page {
+    padding: 12px 10px 24px;
+  }
 
-/* ================================
-   NO DATA
-================================ */
+  .filter-card {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
 
-.no-data {
-    min-height: 220px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #6b7280;
-    font-size: 15px;
-}
+  .filter-group label {
+    font-size: 0.7rem;
+  }
 
+  .filter-group input,
+  .filter-group select,
+  .clear-btn {
+    height: 40px;
+    font-size: 0.82rem;
+  }
 
-/* ================================
-   RESPONSIVE
-================================ */
+  .ratings-card {
+    border-radius: 14px;
+    padding: 14px 12px;
+  }
 
-@media (max-width: 1100px) {
-    .filter-card {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .ratings-table {
+    min-width: 560px;
+    font-size: 0.76rem;
+  }
 
-    .search-group {
-        grid-column: span 2;
-    }
+  .ratings-table th,
+  .ratings-table td {
+    padding: 8px 8px;
+  }
 
-    .clear-btn {
-        width: 120px;
-    }
-}
+  .rating-cell {
+    gap: 5px;
+  }
 
+  .stars {
+    font-size: 0.78rem;
+  }
 
-/* ================================
-   MOBILE  (desktop above untouched)
-================================ */
-
-@media (max-width: 700px) {
-    .ratings-page {
-        padding: 18px 14px 26px;
-        display: flex;
-        flex-direction: column;
-    }
-
-    /* Header */
-    .ratings-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-        margin-bottom: 18px;
-    }
-
-    .ratings-header h1 {
-        font-size: 26px;
-        line-height: 1.2;
-    }
-
-    .ratings-header p {
-        font-size: 13.5px;
-        margin-top: 6px;
-    }
-
-    /* Back button -> moved to the BOTTOM on mobile */
-    .back-dashboard-btn {
-        order: 99;
-        width: 100%;
-        min-height: 48px;
-        margin-top: 16px;
-        padding: 13px 18px;
-        font-size: 15px;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
-    }
-
-    .back-dashboard-btn:active {
-        background: #f3f4f6;
-        border-color: #9ca3af;
-        transform: translateY(0);
-    }
-
-    /* Filter card: single column, touch-friendly */
-    .filter-card {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        padding: 16px;
-        border-radius: 12px;
-        margin-bottom: 16px;
-    }
-
-    .search-group {
-        grid-column: span 1;
-    }
-
-    .filter-group {
-        gap: 6px;
-    }
-
-    .filter-group label {
-        font-size: 13px;
-    }
-
-    .filter-group input,
-    .filter-group select {
-        height: 48px;
-        font-size: 15px;
-        border-radius: 10px;
-        padding: 0 13px;
-    }
-
-    .clear-btn {
-        width: 100%;
-        height: 48px;
-        font-size: 15px;
-        border-radius: 10px;
-        margin-top: 2px;
-    }
-
-    .clear-btn:active {
-        background: #e5e7eb;
-        border-color: #9ca3af;
-    }
-
-    /* Card header */
-    .ratings-card {
-        border-radius: 12px;
-    }
-
-    .ratings-card-header {
-        padding: 16px;
-    }
-
-    .ratings-card-header h2 {
-        font-size: 18px;
-    }
-
-    .ratings-card-header p {
-        font-size: 12.5px;
-        line-height: 1.5;
-    }
-
-    /* Table: keep horizontal scroll, slightly tighter cells */
-    .ratings-table {
-        min-width: 720px;
-    }
-
-    .ratings-table th {
-        padding: 12px 14px;
-        font-size: 11px;
-    }
-
-    .ratings-table td {
-        padding: 13px 14px;
-        font-size: 13.5px;
-    }
-
-    .star {
-        font-size: 16px;
-    }
-
-    .rating-cell > span:last-child {
-        font-size: 12.5px;
-    }
-
-    .error-message {
-        font-size: 13px;
-        padding: 12px 13px;
-        border-radius: 9px;
-        margin-bottom: 16px;
-    }
-
-    .loading,
-    .no-data {
-        min-height: 170px;
-        font-size: 14px;
-        padding: 20px;
-        text-align: center;
-    }
-}
-
-
-/* ================================
-   SMALL MOBILE
-================================ */
-
-@media (max-width: 450px) {
-    .ratings-page {
-        padding: 14px 10px 22px;
-    }
-
-    .ratings-header h1 {
-        font-size: 22px;
-    }
-
-    .ratings-header p {
-        font-size: 12.5px;
-        line-height: 1.5;
-    }
-
-    .back-dashboard-btn {
-        min-height: 46px;
-        font-size: 14px;
-        padding: 12px 16px;
-    }
-
-    .filter-card {
-        padding: 14px;
-        gap: 12px;
-    }
-
-    .filter-group input,
-    .filter-group select {
-        height: 46px;
-        font-size: 14.5px;
-    }
-
-    .clear-btn {
-        height: 46px;
-        font-size: 14px;
-    }
-
-    .ratings-card-header {
-        padding: 14px;
-    }
-
-    .ratings-card-header h2 {
-        font-size: 17px;
-    }
-
-    .ratings-card-header p {
-        font-size: 12px;
-    }
-
-    .ratings-table {
-        min-width: 680px;
-    }
-
-    .ratings-table th {
-        padding: 11px 12px;
-        font-size: 10.5px;
-    }
-
-    .ratings-table td {
-        padding: 12px;
-        font-size: 13px;
-    }
-
-    .star {
-        font-size: 15px;
-    }
+  .rating-cell > span:last-child {
+    font-size: 0.72rem;
+  }
 }
