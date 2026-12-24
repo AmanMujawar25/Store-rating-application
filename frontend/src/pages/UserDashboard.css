@@ -3,7 +3,8 @@
 .user-dashboard {
   display: flex;
   min-height: 100vh;
-  background: #f4f6fb;
+  min-height: 100dvh;
+  background: linear-gradient(135deg, #f6f8fc 0%, #eef2f9 100%);
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   color: #1e293b;
   box-sizing: border-box;
@@ -27,6 +28,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
 }
 
@@ -560,7 +562,7 @@
 /* ===== Store grid ===== */
 .user-store-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 16px;
 }
 
@@ -730,7 +732,7 @@
 .not-rated {
   margin: 0;
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: #64748b;
   font-style: italic;
 }
 
@@ -783,6 +785,7 @@
   background: #ffffff;
   color: #475569;
   border-radius: 9px;
+  min-height: 40px;
   padding: 8px 4px;
   font-size: 0.78rem;
   font-weight: 700;
@@ -850,7 +853,7 @@
 /* Settings grid */
 .settings-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -954,6 +957,31 @@
 .user-footer span {
   color: #cbd5e1;
   margin: 0 4px;
+}
+
+/* ===== Layout & accessibility ===== */
+.user-main > * {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.user-header > div,
+.welcome-banner > div,
+.user-profile > div {
+  min-width: 0;
+}
+
+.user-header h1,
+.welcome-banner h2,
+.user-profile span {
+  overflow-wrap: anywhere;
+}
+
+.user-dashboard button:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
 }
 
 /* ===== Responsive ===== */
@@ -1158,5 +1186,61 @@
 
   .store-main-info h3 {
     font-size: 0.9rem;
+  }
+}
+
+/* ===== Mobile navigation (do line wala top bar) ===== */
+@media (max-width: 640px) {
+  .user-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    overflow: visible;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+  }
+
+  .user-brand {
+    order: 1;
+  }
+
+  .user-sidebar-bottom {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .user-nav {
+    order: 3;
+    flex: 0 0 100%;
+    min-width: 0;
+    scrollbar-width: none;
+  }
+
+  .user-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .user-nav-item {
+    flex: 1 0 auto;
+    justify-content: center;
+    width: auto;
+  }
+
+  /* 16px se iPhone par input tap karne pe zoom nahi hota */
+  .search-box input,
+  .settings-panel input,
+  .settings-panel textarea {
+    font-size: 16px;
+  }
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .user-dashboard *,
+  .user-dashboard *::before,
+  .user-dashboard *::after {
+    animation-duration: 2s !important;
+    transition: none !important;
   }
 }

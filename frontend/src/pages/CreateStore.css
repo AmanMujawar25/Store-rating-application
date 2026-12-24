@@ -1,9 +1,12 @@
 /* ===== CreateStore.css ===== */
 
 .create-store-page {
+  width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   background: linear-gradient(135deg, #f6f8fc 0%, #eef2f9 100%);
-  padding: 24px 20px 40px;
+  padding: clamp(12px, 3vw, 24px) clamp(10px, 3vw, 20px) clamp(24px, 5vw, 40px);
+  padding-bottom: calc(clamp(24px, 5vw, 40px) + env(safe-area-inset-bottom, 0px));
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   color: #1e293b;
   box-sizing: border-box;
@@ -20,24 +23,19 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   color: #475569;
   padding: 9px 16px;
   border-radius: 10px;
+  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  margin-bottom: 22px;
+  margin-bottom: clamp(14px, 3vw, 22px);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-.create-store-page > button:hover {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
-  color: #1e293b;
-  transform: translateX(-2px);
 }
 
 /* Header */
@@ -45,16 +43,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: clamp(12px, 3vw, 20px);
+  width: 100%;
   max-width: 820px;
   margin: 0 auto 24px;
   background: linear-gradient(120deg, #4f46e5 0%, #6366f1 55%, #818cf8 100%);
   color: #ffffff;
-  padding: 28px 30px;
+  padding: clamp(18px, 4vw, 28px) clamp(16px, 4vw, 30px);
   border-radius: 18px;
   box-shadow: 0 12px 30px rgba(79, 70, 229, 0.28);
   position: relative;
   overflow: hidden;
+}
+
+/* Text wala part shrink ho sake */
+.create-store-header > div:not(.store-header-icon) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .create-store-header::after {
@@ -66,6 +72,7 @@
   height: 200px;
   background: rgba(255, 255, 255, 0.08);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .page-label {
@@ -82,25 +89,25 @@
 
 .create-store-header h1 {
   margin: 0 0 6px;
-  font-size: 1.75rem;
+  font-size: clamp(1.25rem, 1rem + 1.4vw, 1.75rem);
   font-weight: 700;
   line-height: 1.2;
 }
 
 .create-store-header p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: clamp(0.84rem, 0.8rem + 0.3vw, 0.92rem);
   opacity: 0.9;
   line-height: 1.5;
 }
 
 .store-header-icon {
-  font-size: 3.2rem;
+  font-size: clamp(2rem, 6vw, 3.2rem);
   line-height: 1;
   background: rgba(255, 255, 255, 0.15);
-  width: 84px;
-  height: 84px;
-  border-radius: 20px;
+  width: clamp(56px, 11vw, 84px);
+  height: clamp(56px, 11vw, 84px);
+  border-radius: clamp(14px, 2.5vw, 20px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -110,11 +117,12 @@
 
 /* Form card */
 .create-store-card {
+  width: 100%;
   max-width: 820px;
   margin: 0 auto;
   background: #ffffff;
   border-radius: 18px;
-  padding: 30px;
+  padding: clamp(16px, 4vw, 30px);
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
   border: 1px solid #eef2f7;
 }
@@ -126,6 +134,11 @@
   padding-bottom: 20px;
   margin-bottom: 24px;
   border-bottom: 1px solid #eef2f7;
+}
+
+.card-title > div:not(.card-icon) {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .card-icon {
@@ -151,6 +164,7 @@
   margin: 0;
   font-size: 0.85rem;
   color: #64748b;
+  line-height: 1.45;
 }
 
 /* Form */
@@ -162,7 +176,7 @@
 
 .form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -170,6 +184,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .form-group label {
@@ -189,6 +204,7 @@
   position: relative;
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
 .input-icon,
@@ -209,13 +225,14 @@
 .input-wrapper select,
 .textarea-wrapper textarea {
   width: 100%;
+  min-width: 0;
   border: 1.5px solid #e2e8f0;
-  background: #f8fafc;
+  background-color: #f8fafc;
   border-radius: 12px;
   font-size: 0.92rem;
   color: #1e293b;
   font-family: inherit;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   outline: none;
 }
 
@@ -223,6 +240,7 @@
 .input-wrapper select {
   padding: 12px 14px 12px 42px;
   height: 46px;
+  text-overflow: ellipsis;
 }
 
 .textarea-wrapper textarea {
@@ -237,22 +255,17 @@
   color: #a3b1c6;
 }
 
-.input-wrapper input:hover,
-.input-wrapper select:hover,
-.textarea-wrapper textarea:hover {
-  border-color: #cbd5e1;
-}
-
 .input-wrapper input:focus,
 .input-wrapper select:focus,
 .textarea-wrapper textarea:focus {
   border-color: #6366f1;
-  background: #ffffff;
+  background-color: #ffffff;
   box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
 }
 
 .select-wrapper select {
   appearance: none;
+  -webkit-appearance: none;
   cursor: pointer;
   padding-right: 38px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
@@ -280,10 +293,13 @@
 .owner-info span {
   font-size: 0.9rem;
   line-height: 1.4;
+  flex-shrink: 0;
 }
 
 .owner-info p {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 0.78rem;
   color: #64748b;
   line-height: 1.45;
@@ -299,6 +315,7 @@
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .store-message span {
@@ -337,6 +354,7 @@
 /* Actions */
 .form-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 12px;
   padding-top: 6px;
@@ -344,6 +362,7 @@
 
 .clear-store-btn,
 .create-store-btn {
+  min-height: 44px;
   border: none;
   border-radius: 11px;
   font-size: 0.9rem;
@@ -360,21 +379,11 @@
   border: 1px solid #e2e8f0;
 }
 
-.clear-store-btn:hover {
-  background: #e2e8f0;
-  color: #1e293b;
-}
-
 .create-store-btn {
   background: linear-gradient(120deg, #4f46e5, #6366f1);
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
   min-width: 150px;
-}
-
-.create-store-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.38);
 }
 
 .create-store-btn:active:not(:disabled) {
@@ -387,6 +396,12 @@
   box-shadow: none;
 }
 
+/* Keyboard focus */
+.create-store-page button:focus-visible {
+  outline: 3px solid #4f46e5;
+  outline-offset: 2px;
+}
+
 /* Footer */
 .create-store-footer {
   max-width: 820px;
@@ -396,6 +411,7 @@
   justify-content: center;
   gap: 8px;
   font-size: 0.8rem;
+  line-height: 1.5;
   color: #94a3b8;
   text-align: center;
   padding: 0 10px;
@@ -405,76 +421,79 @@
   font-size: 0.9rem;
 }
 
+/* ===== Hover (sirf mouse wale devices) ===== */
+
+@media (hover: hover) {
+  .create-store-page > button:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #1e293b;
+    transform: translateX(-2px);
+  }
+
+  .input-wrapper input:hover:not(:focus),
+  .input-wrapper select:hover:not(:focus),
+  .textarea-wrapper textarea:hover:not(:focus) {
+    border-color: #cbd5e1;
+  }
+
+  .clear-store-btn:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+
+  .create-store-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.38);
+  }
+}
+
 /* ===== Responsive ===== */
 
+/* Tablet aur chhote screens */
 @media (max-width: 768px) {
-  .create-store-page {
-    padding: 16px 14px 30px;
-  }
-
   .create-store-header {
-    padding: 22px 20px;
     border-radius: 16px;
-  }
-
-  .create-store-header h1 {
-    font-size: 1.4rem;
-  }
-
-  .store-header-icon {
-    width: 64px;
-    height: 64px;
-    font-size: 2.4rem;
-    border-radius: 16px;
+    margin-bottom: 18px;
   }
 
   .create-store-card {
-    padding: 22px 18px;
     border-radius: 16px;
   }
 
   .form-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+
+  /* 16px se iPhone input par auto zoom nahi karta */
+  .input-wrapper input,
+  .input-wrapper select,
+  .textarea-wrapper textarea {
+    font-size: 16px;
   }
 }
 
+/* Mobile */
 @media (max-width: 480px) {
-  .create-store-page {
-    padding: 12px 10px 24px;
-  }
-
   .create-store-page > button {
     width: 100%;
     justify-content: center;
-    margin-bottom: 16px;
   }
 
   .create-store-header {
     flex-direction: column;
     align-items: flex-start;
-    padding: 20px 18px;
     gap: 14px;
   }
 
-  .create-store-header h1 {
-    font-size: 1.25rem;
-  }
-
-  .create-store-header p {
-    font-size: 0.85rem;
+  .create-store-header > div:not(.store-header-icon) {
+    flex: none;
+    width: 100%;
   }
 
   .store-header-icon {
     align-self: flex-end;
-    width: 56px;
-    height: 56px;
-    font-size: 2rem;
-    border-radius: 14px;
-  }
-
-  .create-store-card {
-    padding: 18px 14px;
   }
 
   .card-title {
@@ -496,6 +515,7 @@
 
   .form-actions {
     flex-direction: column-reverse;
+    flex-wrap: nowrap;
     gap: 10px;
   }
 
@@ -507,6 +527,64 @@
 
   .create-store-footer {
     font-size: 0.74rem;
-    line-height: 1.5;
+  }
+}
+
+/* Bahut chhote phones */
+@media (max-width: 360px) {
+  .store-header-icon,
+  .card-icon {
+    display: none;
+  }
+
+  .create-store-card {
+    padding: 14px 12px;
+  }
+
+  .input-icon,
+  .textarea-icon {
+    left: 11px;
+  }
+
+  .input-wrapper input,
+  .input-wrapper select,
+  .textarea-wrapper textarea {
+    padding-left: 36px;
+  }
+}
+
+/* Mobile landscape */
+@media (max-height: 500px) and (orientation: landscape) {
+  .create-store-header {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .store-header-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 2rem;
+  }
+}
+
+/* Badi screens */
+@media (min-width: 1440px) {
+  .create-store-header,
+  .create-store-card,
+  .create-store-footer {
+    max-width: 920px;
+  }
+}
+
+/* Motion kam karne wali setting */
+@media (prefers-reduced-motion: reduce) {
+  .create-store-page *,
+  .create-store-page > button {
+    transition: none;
+  }
+
+  .create-store-page > button:hover,
+  .create-store-btn:hover:not(:disabled) {
+    transform: none;
   }
 }

@@ -2,7 +2,9 @@
 
 .owner-page {
   display: flex;
+  width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   background: #f4f6fb;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   color: #1e293b;
@@ -27,6 +29,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
 }
 
@@ -37,6 +40,7 @@
   padding: 6px 8px 22px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   margin-bottom: 18px;
+  min-width: 0;
 }
 
 .owner-logo-icon {
@@ -79,6 +83,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  min-height: 42px;
   padding: 11px 14px;
   border-radius: 10px;
   font-size: 0.88rem;
@@ -96,11 +101,6 @@
   flex-shrink: 0;
 }
 
-.owner-nav-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-
 .owner-nav-item.active {
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
@@ -114,6 +114,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 42px;
   margin-top: 18px;
   padding: 11px 14px;
   border-radius: 10px;
@@ -132,16 +133,11 @@
   line-height: 1;
 }
 
-.owner-logout:hover {
-  background: rgba(239, 68, 68, 0.25);
-  border-color: rgba(239, 68, 68, 0.5);
-}
-
 /* ===== Main ===== */
 .owner-main {
   flex: 1;
   min-width: 0;
-  padding: 26px 30px 40px;
+  padding: clamp(14px, 2.5vw, 26px) clamp(12px, 2.8vw, 30px) 40px;
   display: flex;
   flex-direction: column;
 }
@@ -150,13 +146,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 16px 20px;
   background: #ffffff;
   border-radius: 18px;
-  padding: 22px 26px;
+  padding: clamp(16px, 2.2vw, 22px) clamp(14px, 2.4vw, 26px);
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
   border: 1px solid #eef2f7;
   margin-bottom: 22px;
+}
+
+.owner-header > div:not(.owner-profile) {
+  flex: 1 1 260px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .owner-label {
@@ -174,7 +177,7 @@
 
 .owner-header h1 {
   margin: 0 0 4px;
-  font-size: 1.55rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.55rem);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -190,11 +193,17 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  max-width: 100%;
+  min-width: 0;
   padding: 8px 14px 8px 8px;
   background: #f8fafc;
   border: 1px solid #eef2f7;
   border-radius: 14px;
-  flex-shrink: 0;
+}
+
+.owner-profile > div:not(.owner-avatar) {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .owner-avatar {
@@ -235,6 +244,7 @@
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   color: #475569;
+  overflow-wrap: anywhere;
 }
 
 .owner-message.error {
@@ -280,7 +290,7 @@
   background: linear-gradient(120deg, #4f46e5 0%, #6366f1 55%, #818cf8 100%);
   color: #ffffff;
   border-radius: 18px;
-  padding: 24px 26px;
+  padding: clamp(18px, 2.4vw, 24px) clamp(16px, 2.4vw, 26px);
   margin-bottom: 20px;
   box-shadow: 0 12px 28px rgba(79, 70, 229, 0.26);
   position: relative;
@@ -296,11 +306,14 @@
   height: 180px;
   background: rgba(255, 255, 255, 0.08);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .owner-welcome > div:first-child {
   position: relative;
   z-index: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .owner-welcome span {
@@ -316,7 +329,7 @@
 
 .owner-welcome h2 {
   margin: 0 0 4px;
-  font-size: 1.35rem;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.35rem);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -344,7 +357,7 @@
 /* ===== Stats ===== */
 .owner-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 22px;
 }
@@ -353,17 +366,14 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: #ffffff;
   border: 1px solid #eef2f7;
   border-radius: 14px;
   padding: 16px;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.owner-stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
 }
 
 .stat-icon {
@@ -416,10 +426,11 @@
 
 /* ===== Content sections ===== */
 .owner-content {
+  min-width: 0;
   background: #ffffff;
   border: 1px solid #eef2f7;
   border-radius: 18px;
-  padding: 22px 24px;
+  padding: clamp(14px, 2.2vw, 22px) clamp(12px, 2.3vw, 24px);
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
   margin-bottom: 20px;
 }
@@ -457,7 +468,9 @@
 .refresh-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-height: 40px;
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
   color: #475569;
@@ -468,11 +481,6 @@
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s ease;
-}
-
-.refresh-button:hover {
-  background: #e2e8f0;
-  color: #1e293b;
 }
 
 /* Empty state */
@@ -517,23 +525,19 @@
 /* ===== Store cards ===== */
 .owner-stores {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 16px;
   margin-bottom: 18px;
 }
 
 .owner-store-card {
+  min-width: 0;
   background: #ffffff;
   border: 1px solid #eef2f7;
   border-radius: 16px;
   padding: 18px;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.owner-store-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
 
 .store-header {
@@ -633,12 +637,12 @@
   font-size: 0.82rem;
   color: #334155;
   line-height: 1.4;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .rating-summary {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   background: #f8fafc;
   border-radius: 12px;
@@ -673,6 +677,7 @@
 /* ===== Ratings section ===== */
 .ratings-section {
   margin-top: 4px;
+  min-width: 0;
 }
 
 .ratings-heading {
@@ -735,6 +740,7 @@
 
 /* Table */
 .ratings-table-wrapper {
+  max-width: 100%;
   overflow-x: auto;
   border-radius: 12px;
   border: 1px solid #eef2f7;
@@ -773,10 +779,6 @@
 
 .ratings-table tbody tr:last-child td {
   border-bottom: none;
-}
-
-.ratings-table tbody tr:hover {
-  background: #fafbff;
 }
 
 .customer-cell {
@@ -836,6 +838,7 @@
   flex-direction: column;
   gap: 6px;
   margin-top: 14px;
+  max-width: 640px;
 }
 
 .owner-settings-form label {
@@ -848,6 +851,7 @@
 .owner-settings-form input,
 .owner-settings-form textarea {
   width: 100%;
+  min-width: 0;
   border: 1.5px solid #e2e8f0;
   background: #f8fafc;
   border-radius: 10px;
@@ -874,6 +878,7 @@
 
 .owner-settings-form button {
   align-self: flex-start;
+  min-height: 44px;
   margin-top: 16px;
   border: none;
   border-radius: 10px;
@@ -888,11 +893,6 @@
   box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
 }
 
-.owner-settings-form button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.36);
-}
-
 .owner-settings-form button:disabled {
   opacity: 0.7;
   cursor: not-allowed;
@@ -901,6 +901,12 @@
 
 .owner-content > .owner-store-card + .owner-store-card {
   margin-top: 16px;
+}
+
+/* Keyboard focus */
+.owner-page button:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 2px;
 }
 
 /* ===== Footer ===== */
@@ -912,51 +918,105 @@
   color: #94a3b8;
 }
 
-/* ===== Responsive ===== */
+/* ===== Hover (sirf mouse wale devices) ===== */
 
-@media (max-width: 1100px) {
-  .owner-stats {
-    grid-template-columns: repeat(2, 1fr);
+@media (hover: hover) {
+  .owner-nav-item:not(.active):hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .owner-logout:hover {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: rgba(239, 68, 68, 0.5);
+  }
+
+  .owner-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  }
+
+  .owner-store-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  .refresh-button:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+
+  .ratings-table tbody tr:hover {
+    background: #fafbff;
+  }
+
+  .owner-settings-form button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.36);
   }
 }
 
+/* ===== Responsive ===== */
+
+@media (max-width: 1200px) {
+  .owner-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet: sidebar upar aa jata hai */
 @media (max-width: 900px) {
   .owner-page {
     flex-direction: column;
   }
 
+  /* Row 1: logo + logout, Row 2: menu */
   .owner-sidebar {
     width: 100%;
     height: auto;
-    position: static;
+    position: sticky;
+    top: 0;
+    z-index: 20;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    padding: 12px 16px;
-    gap: 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    overflow: visible;
   }
 
   .owner-logo {
+    flex: 1;
     border-bottom: none;
-    margin-bottom: 0;
+    margin: 0;
     padding: 0;
-    flex-shrink: 0;
   }
 
-  .owner-logo h2,
-  .owner-logo span {
-    display: none;
+  .owner-logo-icon {
+    width: 40px;
+    height: 40px;
   }
 
   .owner-nav {
+    order: 3;
+    flex: 0 0 100%;
+    min-width: 0;
     flex-direction: row;
     gap: 6px;
-    flex: 1;
     overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .owner-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .owner-nav-item {
+    flex: 1 0 auto;
+    justify-content: center;
+    gap: 8px;
     white-space: nowrap;
     padding: 9px 12px;
     font-size: 0.82rem;
@@ -973,24 +1033,19 @@
     flex-shrink: 0;
   }
 
-  .owner-main {
-    padding: 18px 16px 30px;
-  }
-
-  .owner-header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 18px 18px;
-  }
-
   .owner-profile {
-    align-self: stretch;
+    flex: 1 1 100%;
+  }
+
+  .owner-settings-form input,
+  .owner-settings-form textarea {
+    font-size: 16px;
   }
 }
 
+/* Mobile */
 @media (max-width: 640px) {
   .owner-stats {
-    grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
 
@@ -1009,35 +1064,19 @@
     font-size: 1rem;
   }
 
-  .owner-welcome {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 20px 18px;
-  }
-
   .welcome-icon {
-    align-self: flex-end;
     width: 56px;
     height: 56px;
     font-size: 2rem;
     border-radius: 14px;
   }
 
-  .owner-welcome h2 {
-    font-size: 1.15rem;
-  }
-
   .owner-content {
-    padding: 16px 14px;
     border-radius: 16px;
   }
 
   .section-heading h2 {
     font-size: 1.05rem;
-  }
-
-  .owner-stores {
-    grid-template-columns: 1fr;
   }
 
   .owner-store-card {
@@ -1062,58 +1101,24 @@
   }
 }
 
+/* Chhote phones */
 @media (max-width: 420px) {
   .owner-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .owner-sidebar {
-    padding: 10px 12px;
-    gap: 8px;
-  }
-
-  .owner-nav-item {
-    padding: 8px 10px;
-    font-size: 0.76rem;
-    gap: 6px;
-  }
-
-  .owner-nav-item span {
-    font-size: 0.85rem;
-  }
-
-  .owner-logout span {
+  .welcome-icon {
     display: none;
   }
 
-  .owner-main {
-    padding: 14px 12px 24px;
-  }
-
-  .owner-header {
-    padding: 16px 14px;
-  }
-
-  .owner-header h1 {
-    font-size: 1.25rem;
-  }
-
-  .owner-profile {
-    padding: 6px 10px 6px 6px;
+  .store-header {
+    flex-wrap: wrap;
   }
 
   .owner-avatar {
     width: 38px;
     height: 38px;
     font-size: 0.95rem;
-  }
-
-  .owner-profile strong {
-    font-size: 0.8rem;
-  }
-
-  .owner-profile span {
-    font-size: 0.7rem;
   }
 
   .ratings-table {
@@ -1130,5 +1135,29 @@
     width: 28px;
     height: 28px;
     font-size: 0.72rem;
+  }
+}
+
+/* Mobile landscape: sticky menu jagah na ghere */
+@media (max-width: 900px) and (max-height: 500px) {
+  .owner-sidebar {
+    position: static;
+  }
+}
+
+/* Motion kam karne wali setting */
+@media (prefers-reduced-motion: reduce) {
+  .owner-page * {
+    transition: none;
+  }
+
+  .owner-spinner {
+    animation-duration: 2s;
+  }
+
+  .owner-stat-card:hover,
+  .owner-store-card:hover,
+  .owner-settings-form button:hover:not(:disabled) {
+    transform: none;
   }
 }
