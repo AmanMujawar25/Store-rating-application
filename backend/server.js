@@ -14,14 +14,15 @@ const ownerRoutes = require("./routes/ownerRoutes");
 const app = express();
 
 // ===============================
-// Middleware
+// CORS Configuration
 // ===============================
 
 app.use(cors({
     origin: [
-        "https://store-rating-backend-3bka.onrender.com"
+        "https://roaring-basbousa-e3d363.netlify.app"
     ],
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true
 }));
 
@@ -54,40 +55,19 @@ app.get("/api/test-db", async (req, res) => {
         console.error("DATABASE ERROR:", error);
 
         res.status(500).json({
-            message: "Database connection failed",
-            error: error.message
+            message: "Database connection failed"
         });
     }
 });
 
 // ===============================
-// Authentication Routes
+// API Routes
 // ===============================
 
 app.use("/api/auth", authRoutes);
-
-// ===============================
-// Admin Routes
-// ===============================
-
 app.use("/api/admin", adminRoutes);
-
-// ===============================
-// Store Routes
-// ===============================
-
 app.use("/api/stores", storeRoutes);
-
-// ===============================
-// Rating Routes
-// ===============================
-
 app.use("/api/ratings", ratingRoutes);
-
-// ===============================
-// Store Owner Routes
-// ===============================
-
 app.use("/api/owner", ownerRoutes);
 
 // ===============================
@@ -107,5 +87,5 @@ app.use((req, res) => {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
