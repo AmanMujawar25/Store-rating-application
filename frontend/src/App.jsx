@@ -1,9 +1,9 @@
+
 import { useState } from "react";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
-import ResetPassword from "./pages/ResetPassword";
 
 import AdminDashboard from "./pages/AdminDashboard";
 import UserDashboard from "./pages/UserDashboard";
@@ -17,204 +17,150 @@ import Ratings from "./pages/Ratings";
 import Settings from "./pages/Settings";
 
 function App() {
-  // =====================================
-  // PAGE STATE
-  // =====================================
+    const [page, setPage] = useState("login");
+    const [dashboard, setDashboard] = useState(null);
+    const [adminPage, setAdminPage] = useState("dashboard");
+    const [isDemo, setIsDemo] = useState(false);
 
-  const [page, setPage] = useState("login");
+    // Normal login
+    const handleLoginSuccess = (role) => {
+        setIsDemo(false);
+        setDashboard(role);
 
-  // Logged-in dashboard role
-  const [dashboard, setDashboard] = useState(null);
+        if (role === "ADMIN") {
+            setAdminPage("dashboard");
+        }
+    };
 
-  // Admin internal page
-  const [adminPage, setAdminPage] = useState("dashboard");
+    // Public demo access
+    const handleDemoAccess = (role) => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
 
-  // =====================================
-  // LOGIN SUCCESS
-  // =====================================
+        setIsDemo(true);
+        setDashboard(role);
+        setAdminPage("dashboard");
+    };
 
-  const handleLoginSuccess = (role) => {
-    console.log("Login role:", role);
+    // Logout / Exit demo
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
 
-    setDashboard(role);
+        setDashboard(null);
+        setIsDemo(false);
+        setPage("login");
+        setAdminPage("dashboard");
+    };
 
-    // Reset page when admin logs in
-    if (role === "ADMIN") {
-      setAdminPage("dashboard");
+    // ADMIN DASHBOARD
+    if (dashboard === "ADMIN") {
+
+        // Demo admin can only see the dashboard.
+        if (isDemo) {
+            return (
+                <AdminDashboard
+                    demoMode={true}
+                    setAdminPage={() => {}}
+                    onLogout={handleLogout}
+                />
+            );
+        }
+
+        return (
+            <>
+                {adminPage === "dashboard" && (
+                    <AdminDashboard
+                        demoMode={false}
+                        setAdminPage={setAdminPage}
+                        onLogout={handleLogout}
+                    />
+                )}
+
+                {adminPage === "users" && (
+                    <Users setAdminPage={setAdminPage} />
+                )}
+
+                {adminPage === "stores" && (
+                    <Stores setAdminPage={setAdminPage} />
+                )}
+
+                {adminPage === "create-user" && (
+                    <CreateUser setAdminPage={setAdminPage} />
+                )}
+
+                {adminPage === "create-store" && (
+                    <CreateStore setAdminPage={setAdminPage} />
+                )}
+
+                {adminPage === "ratings" && (
+                    <Ratings setAdminPage={setAdminPage} />
+                )}
+
+                {adminPage === "reports" && (
+                    <div style={{ padding: "40px", minHeight: "100vh" }}>
+                        <h1>Reports</h1>
+                        <p>Reports section coming soon.</p>
+                        <button onClick={() => setAdminPage("dashboard")}>
+                            Back to Dashboard
+                        </button>
+                    </div>
+                )}
+
+                {adminPage === "settings" && (
+                    <Settings setAdminPage={setAdminPage} />
+                )}
+            </>
+        );
     }
-  };
 
-  // =====================================
-  // LOGOUT
-  // =====================================
+    // USER DASHBOARD
+    if (dashboard === "NORMAL_USER") {
+        return (
+            <UserDashboard
+                demoMode={isDemo}
+                onLogout={handleLogout}
+            />
+        );
+    }
 
-  const handleLogout = () => {
-    console.log("Logging out...");
+    // STORE OWNER DASHBOARD
+    if (dashboard === "STORE_OWNER") {
+        return (
+            <OwnerDashboard
+                demoMode={isDemo}
+                onLogout={handleLogout}
+            />
+        );
+    }
 
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    // FORGOT PASSWORD
+    if (page === "forgot-password") {
+        return (
+            <ForgotPassword
+                onLogin={() => setPage("login")}
+            />
+        );
+    }
 
-    setDashboard(null);
-    setPage("login");
-    setAdminPage("dashboard");
-  };
+    // REGISTER
+    if (page === "register") {
+        return (
+            <Register
+                onLogin={() => setPage("login")}
+            />
+        );
+    }
 
-  // =====================================
-  // ADMIN DASHBOARD
-  // =====================================
-
-  if (dashboard === "ADMIN") {
+    // LOGIN
     return (
-      <>
-        {/* Admin Dashboard */}
-
-        {adminPage === "dashboard" && (
-          <AdminDashboard
-            setAdminPage={setAdminPage}
-            onLogout={handleLogout}
-          />
-        )}
-
-        {/* Users */}
-
-        {adminPage === "users" && (
-          <Users
-            setAdminPage={setAdminPage}
-          />
-        )}
-
-        {/* Stores */}
-
-        {adminPage === "stores" && (
-          <Stores
-            setAdminPage={setAdminPage}
-          />
-        )}
-
-        {/* Create User */}
-
-        {adminPage === "create-user" && (
-          <CreateUser
-            setAdminPage={setAdminPage}
-          />
-        )}
-
-        {/* Create Store */}
-
-        {adminPage === "create-store" && (
-          <CreateStore
-            setAdminPage={setAdminPage}
-          />
-        )}
-
-        {/* Ratings */}
-
-        {adminPage === "ratings" && (
-          <Ratings
-            setAdminPage={setAdminPage}
-          />
-        )}
-
-        {/* Reports */}
-
-        {adminPage === "reports" && (
-          <div
-            style={{
-              padding: "40px",
-              minHeight: "100vh",
-              background: "#f5f7fb",
-            }}
-          >
-            <h1>Reports</h1>
-
-            <p>
-              Reports section coming soon.
-            </p>
-
-            <button
-              onClick={() =>
-                setAdminPage("dashboard")
-              }
-            >
-              Back to Dashboard
-            </button>
-          </div>
-        )}
-
-        {/* Settings */}
-
-        {adminPage === "settings" && (
-          <Settings
-            setAdminPage={setAdminPage}
-          />
-        )}
-      </>
+        <Login
+            onRegister={() => setPage("register")}
+            onForgotPassword={() => setPage("forgot-password")}
+            onLoginSuccess={handleLoginSuccess}
+            onDemoAccess={handleDemoAccess}
+        />
     );
-  }
-
-  // =====================================
-  // NORMAL USER DASHBOARD
-  // =====================================
-
-  if (dashboard === "NORMAL_USER") {
-    return (
-      <UserDashboard
-        onLogout={handleLogout}
-      />
-    );
-  }
-
-  // =====================================
-  // STORE OWNER DASHBOARD
-  // =====================================
-
-  if (dashboard === "STORE_OWNER") {
-    return (
-      <OwnerDashboard
-        onLogout={handleLogout}
-      />
-    );
-  }
-
-  // =====================================
-  // FORGOT PASSWORD
-  // =====================================
-
-  if (page === "forgot-password") {
-    return (
-      <ForgotPassword
-        onLogin={() => setPage("login")}
-      />
-    );
-  }
-
-  // =====================================
-  // REGISTER
-  // =====================================
-
-  if (page === "register") {
-    return (
-      <Register
-        onLogin={() => setPage("login")}
-      />
-    );
-  }
-
-  // =====================================
-  // LOGIN
-  // =====================================
-
-  return (
-    <Login
-      onRegister={() => setPage("register")}
-
-      onForgotPassword={() =>
-        setPage("forgot-password")
-      }
-
-      onLoginSuccess={handleLoginSuccess}
-    />
-  );
 }
 
 export default App;

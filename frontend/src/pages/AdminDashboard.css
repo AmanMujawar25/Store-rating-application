@@ -497,3 +497,70 @@
 @media (prefers-reduced-motion: reduce) {
   .admin-dashboard * { transition: none !important; }
 }
+
+
+
+/* Admin Demo Mode */
+
+.admin-demo-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: #eaf6f2;
+    border: 1px solid #cce7dc;
+    border-radius: 12px;
+}
+
+.admin-demo-banner strong {
+    color: #136f63;
+    font-size: 14px;
+}
+
+.admin-demo-banner p {
+    margin: 5px 0 0;
+    color: #617b73;
+    font-size: 12px;
+}
+
+.admin-demo-banner > span {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #d5eee3;
+    color: #12634e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+}
+
+.demo-disabled {
+    opacity: 0.45;
+    cursor: not-allowed !important;
+}
+
+.demo-disabled small {
+    margin-left: auto;
+    font-size: 11px;
+}
+
+.quick-action:disabled,
+.view-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.quick-action:disabled:hover,
+.view-btn:disabled:hover {
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .admin-demo-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
