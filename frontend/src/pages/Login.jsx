@@ -11,49 +11,57 @@ function Login({
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (e) => {
+const handleLogin = async (e) => {
     e.preventDefault();
 
     setMessage("");
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "https://store-rating-backend-3bka.onrender.com/api/auth/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email,
-            password,
-          }),
+        const response = await fetch(
+            "https://store-rating-backend-3bka.onrender.com/api/auth/login",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    email: email.trim(),
+                    password,
+                }),
+            }
+        );
+
+        const data = await response.json();
+
+        console.log("Login API Status:", response.status);
+        console.log("Login API Response:", data);
+
+        if (!response.ok) {
+            setMessage(data.message || "Login failed");
+            return;
         }
-      );
 
-      const data = await response.json();
+        if (!data.token || !data.user) {
+            setMessage("Invalid server response");
+            return;
+        }
 
-      if (!response.ok) {
-        setMessage(data.message || "Invalid email or password");
-        return;
-      }
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
 
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
+        if (onLoginSuccess) {
+            onLoginSuccess(data.user.role);
+        }
 
-      console.log("Login successful:", data.user);
-
-      if (onLoginSuccess) {
-        onLoginSuccess(data.user.role);
-      }
     } catch (error) {
-      console.error("Login error:", error);
-      setMessage("Unable to connect to the server");
+        console.error("Login error:", error);
+        setMessage("Unable to connect to the server. Please try again.");
     } finally {
-      setLoading(false);
+        setLoading(false);
     }
-  };
+};
+
 
   const handleForgotPassword = () => {
     alert("Forgot password feature is coming soon.");

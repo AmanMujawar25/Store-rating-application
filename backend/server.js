@@ -19,10 +19,21 @@ const app = express();
 // CORS Configuration
 // ===============================
 
+const allowedOrigins = [
+    "https://roaring-basbousa-e3d363.netlify.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+];
+
 app.use(cors({
-    origin: [
-        "https://roaring-basbousa-e3d363.netlify.app"
-    ],
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        console.log("Blocked CORS Origin:", origin);
+        return callback(new Error("Not allowed by CORS"));
+    },
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true

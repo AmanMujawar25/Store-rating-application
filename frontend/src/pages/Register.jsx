@@ -40,12 +40,16 @@ function Register({ onLogin }) {
 
       setMessage("Registration successful!");
 
-      setFormData({
-        name: "",
-        email: "",
-        address: "",
-        password: "",
-      });
+setFormData({
+  name: "",
+  email: "",
+  address: "",
+  password: "",
+});
+
+setTimeout(() => {
+  onLogin();
+}, 1500);
     } catch (error) {
       console.error("Registration error:", error);
       setMessage("Server connection failed");
